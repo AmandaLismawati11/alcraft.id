@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopping Cart - ShopEase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d141b] dark:text-white font-display flex flex-col min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 z-50 w-full border-b border-[#e7edf3] dark:border-gray-800 bg-white dark:bg-[#1a2632] px-4 py-3 lg:px-10">
+<div class="mx-auto flex max-w-7xl items-center justify-between">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 text-[#0d141b] dark:text-white hover:opacity-80 transition-opacity" href="#">
+<div class="size-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">ShopEase</h2>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#0d141b] dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Home</a>
+<a class="text-[#0d141b] dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Shop</a>
+<a class="text-[#0d141b] dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">About</a>
+<a class="text-[#0d141b] dark:text-gray-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4 md:gap-8">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64 relative group">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full border border-transparent group-focus-within:border-primary/20 transition-all">
+<div class="text-[#4c739a] flex border-none bg-[#e7edf3] dark:bg-[#253240] items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#0d141b] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#e7edf3] dark:bg-[#253240] focus:border-none h-full placeholder:text-[#4c739a] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal transition-colors" placeholder="Search products..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="relative flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[#e7edf3] dark:bg-[#253240] text-[#0d141b] dark:text-white hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="absolute top-2 right-2 size-2 rounded-full bg-primary border-2 border-white dark:border-[#253240]"></span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[#e7edf3] dark:bg-[#253240] text-[#0d141b] dark:text-white hover:bg-primary/10 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full bg-background-light dark:bg-background-dark py-8 px-4 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-7xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2 pb-6 text-sm">
+<a class="text-[#4c739a] dark:text-gray-400 font-medium hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-[#4c739a] dark:text-gray-500 font-medium">/</span>
+<span class="text-[#0d141b] dark:text-white font-medium">My Cart</span>
+</div>
+<!-- Page Heading -->
+<div class="mb-8">
+<h1 class="text-[#0d141b] dark:text-white text-3xl md:text-4xl font-extrabold leading-tight tracking-[-0.033em]">My Cart (3 Items)</h1>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left Column: Cart Items -->
+<div class="flex-1 flex flex-col gap-4">
+<!-- Header Row for Desktop -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-4 py-3 text-sm font-semibold text-[#4c739a] dark:text-gray-400 border-b border-[#e7edf3] dark:border-gray-700">
+<div class="col-span-6">Product</div>
+<div class="col-span-2 text-center">Price</div>
+<div class="col-span-2 text-center">Quantity</div>
+<div class="col-span-2 text-right">Total</div>
+</div>
+<!-- Cart Item 1 -->
+<div class="group flex flex-col md:grid md:grid-cols-12 gap-4 items-center bg-white dark:bg-[#1a2632] p-4 rounded-2xl shadow-sm border border-[#e7edf3] dark:border-gray-800 transition-all hover:shadow-md">
+<!-- Product Info -->
+<div class="col-span-6 flex items-start gap-4 w-full">
+<div class="relative shrink-0 overflow-hidden rounded-xl size-24 bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Black wireless headphones with soft ear cups" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_uWyazptBypHiAoN3lg9eFiVbBIoWtx4LYIKGqh1-z53pzuRx-XyjEDhSwTOGkhIvSTlPVW-4LQQ7kTR__7vQOoI_ZCNowK1AdBwMzLjkoPwE_p5kYn_GTH1yozF6dq_2q1zo32qzU567pd3X8Z21IsA3h2xkQcYi317Hagjy7Vw99sufe5Ah3s2tA1Ru71V2wYfnN0JIIkPpD4oTnOFgJLUP-CwyNoNz4jlgWznSRyRrY_WW5FIdNY4amO_yKhkumH6XHJoPOA");'></div>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<h3 class="text-[#0d141b] dark:text-white text-base md:text-lg font-bold leading-tight">Wireless Noise Cancelling Headphones</h3>
+<p class="text-[#4c739a] dark:text-gray-400 text-sm font-medium">Color: Matte Black</p>
+<p class="text-[#4c739a] dark:text-gray-400 text-sm font-medium">Size: One Size</p>
+<button class="mt-2 md:hidden text-red-500 text-sm font-medium flex items-center gap-1 hover:text-red-600">
+<span class="material-symbols-outlined text-[18px]">delete</span> Remove
+                                </button>
+</div>
+</div>
+<!-- Price -->
+<div class="col-span-2 text-center w-full flex justify-between md:justify-center items-center md:items-center">
+<span class="md:hidden text-sm text-gray-500 font-medium">Price:</span>
+<span class="text-[#0d141b] dark:text-white font-bold text-base">Rp 2.500.000</span>
+</div>
+<!-- Quantity -->
+<div class="col-span-2 flex justify-center w-full md:w-auto mt-2 md:mt-0">
+<div class="flex items-center rounded-lg border border-[#e7edf3] dark:border-gray-600 bg-[#f6f7f8] dark:bg-[#253240] p-1">
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-[#1a2632] text-[#0d141b] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<input class="w-10 bg-transparent text-center text-sm font-bold text-[#0d141b] dark:text-white outline-none border-none p-0 focus:ring-0" readonly="" type="text" value="1"/>
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-[#1a2632] text-[#0d141b] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Total & Action -->
+<div class="col-span-2 w-full flex justify-between md:flex-col md:items-end md:justify-center gap-2 mt-2 md:mt-0">
+<span class="md:hidden text-sm text-gray-500 font-medium">Total:</span>
+<span class="text-primary font-extrabold text-lg">Rp 2.500.000</span>
+<button class="hidden md:flex text-[#4c739a] dark:text-gray-500 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20" title="Remove item">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="group flex flex-col md:grid md:grid-cols-12 gap-4 items-center bg-white dark:bg-[#1a2632] p-4 rounded-2xl shadow-sm border border-[#e7edf3] dark:border-gray-800 transition-all hover:shadow-md">
+<div class="col-span-6 flex items-start gap-4 w-full">
+<div class="relative shrink-0 overflow-hidden rounded-xl size-24 bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Modern grey office chair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEafLMcP4esgrZRgxwVPR5E8WfqHdruhwOSXGSn4BSmNXzEUrMMESishRo5DuA9eNLyUjhJRzkaSJdVSecFTz0JfM1q6ZC_wqN86qtcSKt6QhGk8sFxPFCWt-rhehbFl_jMUKw33meXulbrPtISAqBV4YLS3_-cmiszurWTepGxGD5z1lVHcVKM5duIlc7DhUDZMO2e2yYCftpnNc6-y1WjVaDriqHsGsnn7lxvKv2FvmYN1YRfB7jLgHgCFPt-TCy5G0U65Q9gQ");'></div>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<h3 class="text-[#0d141b] dark:text-white text-base md:text-lg font-bold leading-tight">Ergonomic Office Chair</h3>
+<p class="text-[#4c739a] dark:text-gray-400 text-sm font-medium">Color: Slate Grey</p>
+<p class="text-[#4c739a] dark:text-gray-400 text-sm font-medium">Series: Pro</p>
+<button class="mt-2 md:hidden text-red-500 text-sm font-medium flex items-center gap-1 hover:text-red-600">
+<span class="material-symbols-outlined text-[18px]">delete</span> Remove
+                                </button>
+</div>
+</div>
+<div class="col-span-2 text-center w-full flex justify-between md:justify-center items-center md:items-center">
+<span class="md:hidden text-sm text-gray-500 font-medium">Price:</span>
+<span class="text-[#0d141b] dark:text-white font-bold text-base">Rp 1.200.000</span>
+</div>
+<div class="col-span-2 flex justify-center w-full md:w-auto mt-2 md:mt-0">
+<div class="flex items-center rounded-lg border border-[#e7edf3] dark:border-gray-600 bg-[#f6f7f8] dark:bg-[#253240] p-1">
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-[#1a2632] text-[#0d141b] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<input class="w-10 bg-transparent text-center text-sm font-bold text-[#0d141b] dark:text-white outline-none border-none p-0 focus:ring-0" readonly="" type="text" value="1"/>
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-[#1a2632] text-[#0d141b] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="col-span-2 w-full flex justify-between md:flex-col md:items-end md:justify-center gap-2 mt-2 md:mt-0">
+<span class="md:hidden text-sm text-gray-500 font-medium">Total:</span>
+<span class="text-primary font-extrabold text-lg">Rp 1.200.000</span>
+<button class="hidden md:flex text-[#4c739a] dark:text-gray-500 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20" title="Remove item">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Cart Item 3 -->
+<div class="group flex flex-col md:grid md:grid-cols-12 gap-4 items-center bg-white dark:bg-[#1a2632] p-4 rounded-2xl shadow-sm border border-[#e7edf3] dark:border-gray-800 transition-all hover:shadow-md">
+<div class="col-span-6 flex items-start gap-4 w-full">
+<div class="relative shrink-0 overflow-hidden rounded-xl size-24 bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Mechanical keyboard with RGB lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC5k-5MbL5AVLQFqC5_mI3Sm4rdjTHHwdaYOBbWrZ9HGHAUm0wtbiyUsoHfO5V8XUSFMYqV1dbvZnvVeaq4VChDdk2Cik4lFpT_pTV9lfzAbXI1yZkmhqwZ991NMSp95vR4dzLFw_7RngRLwAc3opEzus89liSnZdHvzzBzMj7pXslDuLHF79LJ1VF9wEcM0lRFpA41PDuLEBr0KtSc96tZbueXFtVVM5RBEJqUbTDWBSs0gPIpGeFZA6zT1m7w5a6efayYqDo4ZA");'></div>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<h3 class="text-[#0d141b] dark:text-white text-base md:text-lg font-bold leading-tight">Mechanical RGB Keyboard</h3>
+<p class="text-[#4c739a] dark:text-gray-400 text-sm font-medium">Switch: Brown</p>
+<p class="text-[#4c739a] dark:text-gray-400 text-sm font-medium">Layout: TKL</p>
+<button class="mt-2 md:hidden text-red-500 text-sm font-medium flex items-center gap-1 hover:text-red-600">
+<span class="material-symbols-outlined text-[18px]">delete</span> Remove
+                                </button>
+</div>
+</div>
+<div class="col-span-2 text-center w-full flex justify-between md:justify-center items-center md:items-center">
+<span class="md:hidden text-sm text-gray-500 font-medium">Price:</span>
+<span class="text-[#0d141b] dark:text-white font-bold text-base">Rp 800.000</span>
+</div>
+<div class="col-span-2 flex justify-center w-full md:w-auto mt-2 md:mt-0">
+<div class="flex items-center rounded-lg border border-[#e7edf3] dark:border-gray-600 bg-[#f6f7f8] dark:bg-[#253240] p-1">
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-[#1a2632] text-[#0d141b] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<input class="w-10 bg-transparent text-center text-sm font-bold text-[#0d141b] dark:text-white outline-none border-none p-0 focus:ring-0" readonly="" type="text" value="2"/>
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-[#1a2632] text-[#0d141b] dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<div class="col-span-2 w-full flex justify-between md:flex-col md:items-end md:justify-center gap-2 mt-2 md:mt-0">
+<span class="md:hidden text-sm text-gray-500 font-medium">Total:</span>
+<span class="text-primary font-extrabold text-lg">Rp 1.600.000</span>
+<button class="hidden md:flex text-[#4c739a] dark:text-gray-500 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20" title="Remove item">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<a class="flex items-center gap-2 text-sm font-bold text-primary hover:text-primary/80 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                            Continue Shopping
+                        </a>
+</div>
+</div>
+<!-- Right Column: Order Summary (Sticky) -->
+<div class="w-full lg:w-[380px] shrink-0">
+<div class="sticky top-24 rounded-2xl bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-gray-800 p-6 shadow-lg">
+<h2 class="text-xl font-extrabold text-[#0d141b] dark:text-white mb-6">Order Summary</h2>
+<!-- Cost Breakdown -->
+<div class="flex flex-col gap-3 pb-6 border-b border-[#e7edf3] dark:border-gray-700">
+<div class="flex justify-between items-center text-sm">
+<span class="text-[#4c739a] dark:text-gray-400 font-medium">Subtotal</span>
+<span class="text-[#0d141b] dark:text-white font-bold">Rp 5.300.000</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-[#4c739a] dark:text-gray-400 font-medium">Shipping Estimate</span>
+<span class="text-[#4c739a] dark:text-gray-400 italic">Calculated at checkout</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-[#4c739a] dark:text-gray-400 font-medium">Tax</span>
+<span class="text-[#0d141b] dark:text-white font-bold">Rp 530.000</span>
+</div>
+</div>
+<!-- Discount Code -->
+<div class="py-6 border-b border-[#e7edf3] dark:border-gray-700">
+<label class="block text-xs font-bold uppercase tracking-wider text-[#4c739a] dark:text-gray-400 mb-2">Discount Code</label>
+<div class="flex gap-2">
+<input class="flex-1 rounded-lg border border-[#e7edf3] dark:border-gray-600 bg-[#f6f7f8] dark:bg-[#253240] px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 dark:text-white transition-all placeholder:text-[#93adc8]" placeholder="Enter promo code" type="text"/>
+<button class="rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary hover:bg-primary hover:text-white transition-colors">
+                                    Apply
+                                </button>
+</div>
+</div>
+<!-- Total -->
+<div class="py-6">
+<div class="flex justify-between items-end mb-1">
+<span class="text-base font-bold text-[#0d141b] dark:text-white">Total</span>
+<span class="text-2xl font-black text-[#0d141b] dark:text-white">Rp 5.830.000</span>
+</div>
+<p class="text-right text-xs text-[#4c739a] dark:text-gray-500 mb-6">Including Tax</p>
+<button class="w-full rounded-xl bg-primary py-4 text-base font-bold text-white shadow-lg hover:bg-blue-600 active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+                                Proceed to Checkout
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Trust Badges -->
+<div class="flex items-center justify-center gap-4 pt-2">
+<div class="flex gap-1 text-[#4c739a] dark:text-gray-500 text-[10px] items-center">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+                                Secure Checkout
+                             </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Simple -->
+<footer class="bg-white dark:bg-[#1a2632] border-t border-[#e7edf3] dark:border-gray-800 py-8 mt-auto">
+<div class="mx-auto max-w-7xl px-4 text-center text-sm text-[#4c739a] dark:text-gray-400">
+<p>© 2024 ShopEase Inc. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

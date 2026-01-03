@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Variant Details - Admin Panel</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101c22",
+              "surface-light": "#ffffff",
+              "surface-dark": "#18262e",
+              "border-light": "#e5e7eb",
+              "border-dark": "#2a3b45",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better look in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101c22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3b45; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4b54; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-white antialiased transition-colors duration-200">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden w-64 flex-col border-r border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark lg:flex">
+<div class="flex h-16 items-center gap-3 px-6 border-b border-border-light dark:border-border-dark">
+<div class="h-8 w-8 rounded-full bg-gradient-to-tr from-primary to-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">storefront</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">BloomAdmin</h1>
+</div>
+<div class="flex flex-1 flex-col gap-1 overflow-y-auto p-4">
+<p class="px-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Main</p>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#233038] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#233038] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">package_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#233038] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#233038] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<div class="my-2 border-t border-border-light dark:border-border-dark"></div>
+<p class="px-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2 mt-2">Settings</p>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] font-semibold">tune</span>
+<span class="text-sm font-bold">Variants</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#233038] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="text-sm font-medium">Categories</span>
+</a>
+</div>
+<div class="border-t border-border-light dark:border-border-dark p-4">
+<div class="flex items-center gap-3">
+<div class="h-9 w-9 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDFZpODUxtLDMiHT2E_Pafi5MUL5XNmF5GnbtUeFWS9qtjTvMIX52rL2wh76aT8odYsOAsyo_9SuSSQmj7cp3vhnIJDwU7ZQUqi6Jwc6Sk57yk9LGwT26yXXy4ARF0MtUmzoUXyjb6EXr7nTwWI4IGatA1RzsN6TPeV-eu1TfCoo5keVndsF5xPlmVvelD4ADZFw36oW9Pf_vHFfnfngI5DtTNXmQX5FqpXz4QzldhD7pGXUHFCi6Xp3iQuHVaJyPOi55zGXO5uPw')"></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-gray-900 dark:text-white">Admin User</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">admin@bloom.store</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex h-16 items-center justify-between border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark px-6">
+<div class="flex items-center gap-4 lg:hidden">
+<button class="text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-bold text-gray-900 dark:text-white">BloomAdmin</span>
+</div>
+<!-- Breadcrumbs (Mobile: Hidden, Desktop: Visible) -->
+<div class="hidden items-center gap-2 text-sm text-gray-500 dark:text-gray-400 lg:flex">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Settings</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Variants</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-medium text-gray-900 dark:text-white">Bouquet Size</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="h-10 w-64 rounded-lg border-0 bg-gray-100 dark:bg-[#101c22] pl-10 pr-4 text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:ring-2 focus:ring-primary dark:focus:ring-primary" placeholder="Search..." type="text"/>
+</div>
+<button class="relative rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-[#233038] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#18262e]"></span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+<div class="mx-auto max-w-5xl flex flex-col gap-8">
+<!-- Page Heading -->
+<div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-black tracking-tight text-gray-900 dark:text-white">Variant Details: Bouquet Size</h2>
+<p class="text-base text-gray-500 dark:text-gray-400">View configuration and available options for this product variant.</p>
+</div>
+<div class="flex gap-3">
+<button class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark px-4 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#233038] transition-colors" onclick="window.location.href='#'">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                                Back
+                            </button>
+<button class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                                Edit Variant
+                            </button>
+</div>
+</div>
+<!-- Details Card -->
+<div class="overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm">
+<div class="border-b border-border-light dark:border-border-dark px-6 py-4">
+<h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                                General Information
+                            </h3>
+</div>
+<div class="px-6 py-2">
+<dl class="grid grid-cols-1 divide-y divide-border-light dark:divide-border-dark text-sm sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+<div class="py-5 sm:pr-8">
+<dt class="font-medium text-gray-500 dark:text-gray-400 mb-1">Variant Name</dt>
+<dd class="text-base font-semibold text-gray-900 dark:text-white">Bouquet Size</dd>
+</div>
+<div class="py-5 sm:pl-8">
+<dt class="font-medium text-gray-500 dark:text-gray-400 mb-1">Type Code / Slug</dt>
+<dd class="text-base font-mono text-primary bg-primary/10 px-2 py-0.5 rounded w-fit">bouquet-size</dd>
+</div>
+<div class="py-5 sm:pr-8 border-t border-border-light dark:border-border-dark sm:border-t-0">
+<dt class="font-medium text-gray-500 dark:text-gray-400 mb-1">Display Style</dt>
+<dd class="flex items-center gap-2 text-base text-gray-900 dark:text-white">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-[20px]">list_alt</span>
+                                        Dropdown List
+                                    </dd>
+</div>
+<div class="py-5 sm:pl-8 border-t border-border-light dark:border-border-dark sm:border-t-0">
+<dt class="font-medium text-gray-500 dark:text-gray-400 mb-1">Last Updated</dt>
+<dd class="text-base text-gray-900 dark:text-white">Oct 24, 2023 <span class="text-xs text-gray-500 ml-1">by Admin</span></dd>
+</div>
+</dl>
+</div>
+</div>
+<!-- Options List Card -->
+<div class="overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm">
+<div class="flex items-center justify-between border-b border-border-light dark:border-border-dark px-6 py-4">
+<h3 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">style</span>
+                                Defined Options
+                            </h3>
+<span class="rounded-full bg-gray-100 dark:bg-[#101c22] px-2.5 py-0.5 text-xs font-medium text-gray-600 dark:text-gray-300">
+                                4 options
+                            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-gray-50 dark:bg-[#101c22] text-gray-500 dark:text-gray-400">
+<tr>
+<th class="px-6 py-3 font-medium uppercase tracking-wider" scope="col">Option Label</th>
+<th class="px-6 py-3 font-medium uppercase tracking-wider" scope="col">Value / SKU Suffix</th>
+<th class="px-6 py-3 font-medium uppercase tracking-wider text-right" scope="col">Order</th>
+<th class="px-6 py-3 font-medium uppercase tracking-wider text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark text-gray-700 dark:text-gray-200">
+<tr class="hover:bg-gray-50 dark:hover:bg-[#233038]/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                                            Small (5 stems)
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-gray-100 dark:bg-[#101c22] px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-400/20">small</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">1</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-[#233038]/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                                            Medium (12 stems)
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-gray-100 dark:bg-[#101c22] px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-400/20">medium</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">2</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-[#233038]/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                                            Large (20 stems)
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-gray-100 dark:bg-[#101c22] px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-400/20">large</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">3</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-[#233038]/50 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                                            Grand (30 stems)
+                                        </td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-gray-100 dark:bg-[#101c22] px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-400 ring-1 ring-inset ring-gray-500/10 dark:ring-gray-400/20">grand</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">4</td>
+<td class="px-6 py-4 text-right">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Additional Metadata Section (Bottom of page) -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-gray-500 dark:text-gray-500 gap-2">
+<p>Variant ID: <span class="font-mono">var_89234jkasd</span></p>
+<div class="flex gap-4">
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

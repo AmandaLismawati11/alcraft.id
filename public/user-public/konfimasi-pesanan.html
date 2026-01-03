@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Halaman Konfirmasi Pesanan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-[#e0e0e0] overflow-x-hidden transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf3] dark:border-b-[#2a3441] px-10 py-4 bg-white dark:bg-[#1a2632]">
+<div class="flex items-center gap-4 text-[#0d141b] dark:text-white cursor-pointer">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">LuxeStore</h2>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center justify-center text-[#0d141b] dark:text-white hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+<span class="ml-2 hidden sm:inline text-sm font-medium">Bantuan</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-10 px-4 md:px-10">
+<div class="layout-content-container flex flex-col max-w-[1100px] w-full gap-8">
+<!-- Success Hero Section (Modified) -->
+<div class="flex flex-col items-center justify-center text-center gap-6 py-6 animate-fade-in-up">
+<div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-5xl">check_circle</span>
+</div>
+<div class="flex flex-col gap-2">
+<h1 class="text-[#0d141b] dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                            Terima Kasih, Pesanan Anda Berhasil!
+                        </h1>
+<p class="text-[#4c739a] dark:text-slate-400 text-base font-normal leading-normal">
+                            Email konfirmasi telah dikirim ke <span class="font-bold text-[#0d141b] dark:text-white">budi@example.com</span>
+</p>
+</div>
+<div class="flex gap-3 mt-2">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-primary text-slate-50 text-base font-bold leading-normal tracking-[0.015em] hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/20">
+<span class="truncate">Lacak Pesanan</span>
+</button>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-white dark:bg-[#1a2632] border border-[#e7edf3] dark:border-[#2a3441] text-[#0d141b] dark:text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-gray-50 dark:hover:bg-[#253341] transition-colors">
+<span class="truncate">Belanja Lagi</span>
+</button>
+</div>
+</div>
+<!-- Meta Text / Order ID -->
+<div class="flex justify-center w-full">
+<div class="bg-white dark:bg-[#1a2632] px-6 py-3 rounded-full border border-[#e7edf3] dark:border-[#2a3441] shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[#4c739a] text-lg">receipt_long</span>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm font-medium leading-normal text-center">
+                            Nomor Pesanan: <span class="text-[#0d141b] dark:text-white font-bold">#ORD-2023-889</span> | Tanggal: 22 Nov 2023
+                        </p>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-4">
+<!-- Left Column: Status & Address -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Progress Bar Component -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl shadow-sm border border-[#e7edf3] dark:border-[#2a3441] p-6">
+<div class="flex flex-col gap-5">
+<div class="flex gap-6 justify-between items-center">
+<h3 class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight">Status Pengiriman</h3>
+<div class="flex items-center gap-1 text-primary bg-blue-50 dark:bg-blue-900/20 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+<span class="text-xs font-bold uppercase tracking-wider">Diproses</span>
+</div>
+</div>
+<!-- Stepper Visual -->
+<div class="relative pt-4 pb-2">
+<div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-slate-100 dark:bg-slate-700">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-primary transition-all duration-500" style="width: 35%"></div>
+</div>
+<div class="flex justify-between text-xs sm:text-sm font-medium text-[#4c739a] dark:text-slate-400">
+<div class="text-primary font-bold">Dipesan</div>
+<div class="text-primary font-bold">Diproses</div>
+<div class="">Dikirim</div>
+<div class="">Tiba</div>
+</div>
+</div>
+<div class="flex items-start gap-3 bg-slate-50 dark:bg-[#101922] p-4 rounded-lg">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div class="flex flex-col">
+<p class="text-[#0d141b] dark:text-white text-sm font-bold">Estimasi Tiba</p>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">Jumat, 24 Nov 2023 - Minggu, 26 Nov 2023</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card / Shipping Info -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl shadow-sm border border-[#e7edf3] dark:border-[#2a3441] overflow-hidden">
+<!-- Map Header Image -->
+<div class="h-40 w-full bg-cover bg-center relative" data-alt="Map showing delivery location in Jakarta" data-location="Jakarta" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxs5wWAWrHTei2VOL4cjX9LPU4ZTWGFnBb9IDPM9agYxtLqITLNzKYykDv32WHMi55ES4YEXfozpCkPja5tWPsoYNKcDazbpbEg4CvThJV2KD62OFeMOrgU9RBhB2Lb_Hs49Eg1eHe1EmaqQdPA-vIkJWvi6k8zxMCJ-s0xMou-Q9G5aTc0Y6j9RdZxezQhnWLLzqEZG_0fzSnoy9GWkQVGZLa3rdrOSznrmHKE8l-b2Opi_lZDGVKir27iK4l4IMUqFpBOWjqtQ");'>
+<div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+<button class="bg-white/90 dark:bg-black/80 hover:bg-white text-[#0d141b] dark:text-white px-4 py-2 rounded-full text-sm font-bold backdrop-blur-sm transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">map</span>
+                                        Lihat di Peta
+                                    </button>
+</div>
+</div>
+<div class="p-6 grid md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2 text-[#4c739a] dark:text-slate-400 mb-1">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<span class="text-xs font-bold uppercase tracking-wider">Alamat Pengiriman</span>
+</div>
+<p class="text-[#0d141b] dark:text-white text-base font-bold">Budi Santoso</p>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm leading-relaxed">
+                                        Jalan Jendral Sudirman No. 123, <br/>
+                                        Apartemen City Lofts, Tower A, Unit 12B<br/>
+                                        Jakarta Selatan, DKI Jakarta 10220<br/>
+                                        Indonesia
+                                    </p>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm mt-1">
+                                        +62 812-3456-7890
+                                    </p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2 text-[#4c739a] dark:text-slate-400 mb-1">
+<span class="material-symbols-outlined text-lg">credit_card</span>
+<span class="text-xs font-bold uppercase tracking-wider">Metode Pembayaran</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-slate-100 dark:bg-slate-700 rounded px-2 py-1">
+<span class="material-symbols-outlined text-[#0d141b] dark:text-white">check</span>
+</div>
+<div>
+<p class="text-[#0d141b] dark:text-white text-base font-bold">Kartu Kredit</p>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">Visa diakhiri 4242</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary -->
+<div class="lg:col-span-1">
+<div class="bg-white dark:bg-[#1a2632] rounded-xl shadow-sm border border-[#e7edf3] dark:border-[#2a3441] sticky top-8">
+<div class="p-6 border-b border-[#e7edf3] dark:border-[#2a3441]">
+<h3 class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight">Ringkasan Pesanan</h3>
+</div>
+<!-- Items List -->
+<div class="p-6 flex flex-col gap-6">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100 border border-[#e7edf3] dark:border-[#2a3441]">
+<div class="h-full w-full bg-cover bg-center" data-alt="Sony Wireless Noise Cancelling Headphones in Silver" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPT4rUxFH6tD3wZX4-1J1rdu_mJs6YR0hQXPxKrte4uFpYPMHANS3ngi_NgARWU95-gYxfjNiZufk7tXMfST6Klyjb8ATl4sJdGdWbv292AiV0TK7JI-nRH9E9guz3FAzbqkCbPvG1SnknxloVlh3ieSDQUo2FMH-byLF_S9lF5NvqAWM0rrh-FHzz3uNN82GYQu-ELUNuCQn8SINjSeWv1yHZQgTEkH2eDHCqCSVoozZ2kKTj-TMNUMTsP-62o5gTxVLTFKxDCg");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#0d141b] dark:text-white text-sm font-bold line-clamp-2">Sony WH-1000XM5 Wireless Headphones</p>
+<p class="text-[#4c739a] dark:text-slate-400 text-xs mt-1">Silver • Qty: 1</p>
+</div>
+<div class="flex flex-col justify-center items-end">
+<p class="text-[#0d141b] dark:text-white text-sm font-bold">Rp 4.500k</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100 border border-[#e7edf3] dark:border-[#2a3441]">
+<div class="h-full w-full bg-cover bg-center" data-alt="Minimalist mechanical keyboard keycaps" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqODT3pCm8cUyyVhmx2nml39JzqfA9aVMXUnuBxKl2jqHZn_BoR2mhZ27kZUhcMFs4qgxpYrLNtgT3MD2LmnoSTHIfNiH1n8OHRVuVUoOHB6ijscxwWCqvtXGf13rHEfAEMunbXNWMyWTjsnRNtDLipXqdtQq2LnHilPwDsYXkcaVaJtywFMZfTCR9A7v3oRPtu1soxpsKgcW7P_6DD05wX729TRS2jh5DqdTAoIvqjH5jkKE8tgy9ZTaIs0Mauprt4wE9CgcJXA");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-[#0d141b] dark:text-white text-sm font-bold line-clamp-2">Keychron K2 Pro Mechanical Keyboard</p>
+<p class="text-[#4c739a] dark:text-slate-400 text-xs mt-1">RGB Backlight • Qty: 1</p>
+</div>
+<div class="flex flex-col justify-center items-end">
+<p class="text-[#0d141b] dark:text-white text-sm font-bold">Rp 1.850k</p>
+</div>
+</div>
+</div>
+<!-- Calculations -->
+<div class="bg-slate-50 dark:bg-[#101922] p-6 rounded-b-xl border-t border-[#e7edf3] dark:border-[#2a3441]">
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">Subtotal</p>
+<p class="text-[#0d141b] dark:text-white text-sm font-medium">Rp 6.350.000</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">Biaya Pengiriman</p>
+<p class="text-[#0d141b] dark:text-white text-sm font-medium">Rp 25.000</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">Pajak (11%)</p>
+<p class="text-[#0d141b] dark:text-white text-sm font-medium">Rp 698.500</p>
+</div>
+<div class="h-px bg-[#e7edf3] dark:bg-[#2a3441] my-2"></div>
+<div class="flex justify-between items-center">
+<p class="text-[#0d141b] dark:text-white text-base font-bold">Total Pembayaran</p>
+<p class="text-primary text-xl font-black">Rp 7.073.500</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Extra Link -->
+<div class="mt-6 flex justify-center">
+<a class="text-[#4c739a] dark:text-slate-400 text-sm hover:text-primary underline decoration-dotted underline-offset-4 flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">print</span>
+                                Cetak Invoice
+                             </a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto border-t border-[#e7edf3] dark:border-[#2a3441] bg-white dark:bg-[#1a2632] py-8">
+<div class="flex flex-col items-center justify-center gap-4 text-center px-4">
+<div class="flex gap-6 text-[#4c739a] dark:text-slate-400 text-sm">
+<a class="hover:text-primary transition-colors" href="#">Kebijakan Privasi</a>
+<a class="hover:text-primary transition-colors" href="#">Syarat &amp; Ketentuan</a>
+<a class="hover:text-primary transition-colors" href="#">Pengembalian Dana</a>
+</div>
+<p class="text-[#98a2b3] dark:text-slate-600 text-xs">© 2023 LuxeStore Indonesia. All rights reserved.</p>
+</div>
+</footer>
+</div>
+</body></html>

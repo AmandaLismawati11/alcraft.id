@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>E-commerce Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0ea5e9", // Vivid Sky Blue for high contrast on dark
+                        "background-light": "#f8fafc", // Slate 50
+                        "background-dark": "#0f172a", // Slate 900 (Deep dark background)
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",       // Slate 800 (Lighter panel background)
+                        "text-main": "#0f172a",       // Slate 900
+                        "text-sub": "#64748b",        // Slate 500
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            // Default to dark mode if no preference is saved
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            } else {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            }
+        });
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white antialiased transition-colors duration-200">
+<div class="flex h-screen w-full overflow-hidden">
+<aside class="hidden lg:flex flex-col w-64 bg-card-light dark:bg-card-dark border-r border-slate-200 dark:border-slate-700 h-full transition-colors duration-200">
+<div class="flex flex-col h-full p-4 justify-between">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0 border border-slate-200 dark:border-slate-600 ring-2 ring-transparent dark:ring-slate-700/50" data-alt="User profile picture showing a professional headshot" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAnz3Hpx3l20hSgjer3ja3Z3dfm52O2qY7YLgU0SMcVSsFpaZjeso115cZdzok8HTtXtMu0c-FvbCLrH9cl6dfDGnPYFgR4AJIFNBxOioQMu1smR3sTNTk7Hko2D6bUI_x_oUyYki-qG-GprfCjKYjKoITpdUEDip15FCxK35-3xFTlY77Ydtel4oMQlNnVaXkVWi4KBiPE9gSMEIaJnhQuaDNoU-sbV-_FhKuiRq79mToCjP6fI7767_cucO6eX24KIJahP6hwW2o");'></div>
+<div class="flex flex-col overflow-hidden">
+<h1 class="text-text-main dark:text-white text-sm font-bold truncate">Admin Panel</h1>
+<p class="text-text-sub dark:text-slate-400 text-xs font-normal truncate">Floral &amp; Gifts Manager</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary group transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-primary">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+<span class="ml-auto bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-primary">inventory_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-primary">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-primary">bar_chart</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-primary">notifications</span>
+<span class="text-sm font-medium">Notifications</span>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-1 border-t border-slate-200 dark:border-slate-700 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-primary">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400 group-hover:text-red-500">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="flex items-center justify-between px-6 py-4 bg-card-light dark:bg-card-dark border-b border-slate-200 dark:border-slate-700 shrink-0 transition-colors duration-200">
+<button class="lg:hidden text-slate-500 mr-4">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center max-w-md w-full relative">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-background-light dark:bg-background-dark border-none rounded-lg text-sm text-text-main dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-primary/50 transition-colors" placeholder="Search orders, products, or customers..." type="text"/>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:inline">light_mode</span>
+</button>
+<button class="relative p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-card-dark"></span>
+</button>
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<div class="flex items-center gap-3">
+<p class="hidden sm:block text-sm font-medium text-text-main dark:text-white">Jane Doe</p>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-slate-100 dark:ring-slate-700" data-alt="User profile picture small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWEBSNIZNIccA58ZEElwon8l0AvebG_ISe5G6RWXdeNHSCGgba_mn18CHz8npjydqgFbtY9Sv1NZKcIww-IOj2wF8GBznSrMGVlnPIaWtr_0b6jG5ZLQkB_qlzLCNVLGktEkYT9VgWS4Thmv_zFx_8oQ8OH7nvSP6j8XJ4RjnucOq6W3LJWcKk9SOkFQtWwzh86BCGcF-Jm7BN2lVUAD7v5ITyumFsjMd1dY51Iw0ugW4U53eNTKIMDV0EEp44lM9UsYeEvFZbqKY");'></div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth bg-background-light dark:bg-background-dark transition-colors duration-200">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-8">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl md:text-3xl font-bold text-text-main dark:text-white tracking-tight">Dashboard Overview</h2>
+<p class="text-text-sub dark:text-slate-400 mt-1">Welcome back, here's what's happening with your store today.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center h-10 px-4 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-600 rounded-lg text-sm font-semibold text-text-main dark:text-white hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px] mr-2">download</span>
+                                Export Report
+                            </button>
+<button class="flex items-center justify-center h-10 px-4 bg-primary rounded-lg text-sm font-semibold text-white hover:bg-sky-600 transition-colors shadow-sm shadow-sky-200 dark:shadow-none">
+<span class="material-symbols-outlined text-[18px] mr-2">add</span>
+                                Add Product
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-card-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="flex items-center text-xs font-semibold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">
+                                    +15.3%
+                                    <span class="material-symbols-outlined text-[14px] ml-0.5">trending_up</span>
+</span>
+</div>
+<div>
+<p class="text-text-sub dark:text-slate-400 text-sm font-medium">Total Revenue</p>
+<p class="text-2xl font-bold text-text-main dark:text-white mt-1">$12,450.00</p>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<span class="flex items-center text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-full">
+                                    +5.2%
+                                    <span class="material-symbols-outlined text-[14px] ml-0.5">trending_up</span>
+</span>
+</div>
+<div>
+<p class="text-text-sub dark:text-slate-400 text-sm font-medium">New Orders</p>
+<p class="text-2xl font-bold text-text-main dark:text-white mt-1">45</p>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="flex items-center text-xs font-semibold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20 px-2 py-1 rounded-full">
+                                    +12%
+                                    <span class="material-symbols-outlined text-[14px] ml-0.5">trending_up</span>
+</span>
+</div>
+<div>
+<p class="text-text-sub dark:text-slate-400 text-sm font-medium">Active Customers</p>
+<p class="text-2xl font-bold text-text-main dark:text-white mt-1">1,203</p>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">inventory</span>
+</div>
+<span class="flex items-center text-xs font-semibold text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded-full">
+                                    Alert
+                                    <span class="material-symbols-outlined text-[14px] ml-0.5">warning</span>
+</span>
+</div>
+<div>
+<p class="text-text-sub dark:text-slate-400 text-sm font-medium">Low Stock Items</p>
+<p class="text-2xl font-bold text-text-main dark:text-white mt-1">3</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<div class="xl:col-span-2 bg-card-light dark:bg-card-dark border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm flex flex-col">
+<div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-700">
+<h3 class="font-bold text-lg text-text-main dark:text-white">Recent Orders</h3>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-semibold text-text-sub dark:text-slate-400 border-b border-slate-100 dark:border-slate-700/50">
+<th class="px-5 py-3">Order ID</th>
+<th class="px-5 py-3">Product</th>
+<th class="px-5 py-3">Customer</th>
+<th class="px-5 py-3">Status</th>
+<th class="px-5 py-3 text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors border-b border-slate-100 dark:border-slate-700/50 last:border-0">
+<td class="px-5 py-4 text-text-main dark:text-white font-medium">#ORD-7321</td>
+<td class="px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Small thumbnail of a white rose bouquet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIg7IFvo-Pnmva0CBkkhScIzPxlzEmhNhRDDRdBGoEDQ3BA0tRyoo3yKyrsAkiY9c1amocYn6gB4S-VLt8-yjsa8k49TF-JchNvEiVITGjJjFMbEeSPV95lC0wfwyJSTe1FZC9v67O7_UbQF4S21fsV2mE5fw3m-eAfALnPNVOzozPrsQbiodDhTc8jUjUeQBGDI3aZ_QStjjTmZuFQPpY4FzOPWD-ekjeEE5GyIi7BSVofl7xeEEpcz1fUpx9Cby6VvmnHqtr7Eg");'></div>
+<div class="flex flex-col">
+<span class="text-text-main dark:text-white font-medium">Bridal Bouquet</span>
+<span class="text-xs text-text-sub dark:text-slate-500">Var: White Roses</span>
+</div>
+</div>
+</td>
+<td class="px-5 py-4 text-text-sub dark:text-slate-400">Sarah Johnson</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300">
+                                                    Delivered
+                                                </span>
+</td>
+<td class="px-5 py-4 text-right font-medium text-text-main dark:text-white">$129.00</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors border-b border-slate-100 dark:border-slate-700/50 last:border-0">
+<td class="px-5 py-4 text-text-main dark:text-white font-medium">#ORD-7320</td>
+<td class="px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Small thumbnail of a luxury wedding dowry set" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDC_eaWkJkN9_DKab0p5CtZUXw3lsKc4oX5pKK8cCQW_BRdn6IoKhEaOZR0LhjmwmipII2zo__vtn4EptgJ0U-iTnHkavfGMM6Ft7hEBNrSocIgVmqFVQfKxds34AH1pwqEhFvtxEJCH9Vp9pzVvvL-dewS8eQGgN46eA9rjiZowsPNpSHodyBNyMCHbbOkp6cQB5pQjwqa7b9VuRtpTH7yytZb7Naos-KB0-NtGsPn2gfDh1tgApdqt62hcBG4VB4rjotT3tSV1Z4");'></div>
+<div class="flex flex-col">
+<span class="text-text-main dark:text-white font-medium">Wedding Dowry Set</span>
+<span class="text-xs text-text-sub dark:text-slate-500">Var: Gold Luxury</span>
+</div>
+</div>
+</td>
+<td class="px-5 py-4 text-text-sub dark:text-slate-400">Michael Chen</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300">
+                                                    Processing
+                                                </span>
+</td>
+<td class="px-5 py-4 text-right font-medium text-text-main dark:text-white">$450.00</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors border-b border-slate-100 dark:border-slate-700/50 last:border-0">
+<td class="px-5 py-4 text-text-main dark:text-white font-medium">#ORD-7319</td>
+<td class="px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Small thumbnail of a flower crown accessory" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLI5zQ9hYb3vGzAhsVVqmIcXOON_wphchmOzOibyfceLZLy8mpNCC3fxapl9qNw-S_nAvkU3EkOsppX1jv16y99OykIfSh4h1GKMNVeGTbNkVTyPHleIUqA1iPem412hpzNH1RxyG7YKSwNmKTbvOi134ASV_9SbY2HTnf-ddL9ktoHaLr5oeHEUQVeDzDUVgEfRkJybqb5O9LCjbhEnyjP4SzDS1d_3RxnPhS5TC6nzpI_MCMnFxKb5kYOVOUI2dBms9gplubRIc");'></div>
+<div class="flex flex-col">
+<span class="text-text-main dark:text-white font-medium">Flower Crown</span>
+<span class="text-xs text-text-sub dark:text-slate-500">Var: Boho Chic</span>
+</div>
+</div>
+</td>
+<td class="px-5 py-4 text-text-sub dark:text-slate-400">Emma Davis</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">
+                                                    Shipped
+                                                </span>
+</td>
+<td class="px-5 py-4 text-right font-medium text-text-main dark:text-white">$45.00</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors border-b border-slate-100 dark:border-slate-700/50 last:border-0">
+<td class="px-5 py-4 text-text-main dark:text-white font-medium">#ORD-7318</td>
+<td class="px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Small thumbnail of red tulip bouquet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVe8fpAH0w5wfVKY_g6rFXqU0mDcgzb8HAJpt2vSIK3FpuHM-e3dalrrNgL9uRBxnxmnQlToGng3MR_0OcltVmuB1UDPqNDyhQAjAe7i3yroOr66lF_WcQnCPJFR6z4KRj0xcw8BgRQDrpzBG7rkikV1xsVCxRcB2wgfhy-Rayl1kOaa1em-RANBY-fOMKD2opOhTzZ-r0v2Ht0vVd6OFUoAkDoJzMUp1Q3jZygyJEUwmz8scxvB_P961Ht1TxEmVpXgh2zWE10Xg");'></div>
+<div class="flex flex-col">
+<span class="text-text-main dark:text-white font-medium">Tulip Bouquet</span>
+<span class="text-xs text-text-sub dark:text-slate-500">Var: Red 20 stems</span>
+</div>
+</div>
+</td>
+<td class="px-5 py-4 text-text-sub dark:text-slate-400">James Wilson</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300">
+                                                    Processing
+                                                </span>
+</td>
+<td class="px-5 py-4 text-right font-medium text-text-main dark:text-white">$89.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-card-light dark:bg-card-dark border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-5">
+<h3 class="font-bold text-lg text-text-main dark:text-white mb-4">Top Products</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Thumbnail of premium red rose bouquet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDOOWXzFTu82SJvyJr2nkLmRF53J09BLGT-ePzwrB8a_9Bf6sF-pQw-nKA3djOyGyFmg34CQna1fazCdRU7pMSFF3IRyDlyfmIR4QHPRpuco6eDWe6YpnHMa60NVl0SYsmuOVsnXxe25zPs9ObyGFcA7rFS8CeJuA0hhN6RkuMyPTxi6VEMpHk4FF7Hqs1RgCdCA7qlPEkPGLmB65lOirkiGCwSMo2VICLdfZwMziD7dbEP1QjDhJ_rCly9lzsqbgCU0WGuclBbftk");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-text-main dark:text-white line-clamp-1">Classic Red Roses</p>
+<p class="text-xs text-text-sub dark:text-slate-500">342 sold this month</p>
+</div>
+</div>
+<p class="text-sm font-bold text-text-main dark:text-white">$65</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Thumbnail of silver bridal tiara" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7M2FfYjlCIVxLBtsutA5b5RG9FHLMBn6TATCzprYAGwam4b7nZ4NgY-QhIzaTTc4eI7qZQ9vMeELU-xEkP-6ASG2175Z2_gkWjhMjLP7Te_MwUsZDzHi7wmYvJd5Z7vmkmVT1sZq5bYhtXLElNxah5oaVaW6Dq2uMK8JSuIosRlkKIjrCHeIRZuGn1hSB7kfHiqhIqLF7TZ5ipe152aq6GPGZYFTjYJS5Z7rL_FRJqDUVJwl1hojXAAZ28dz0v4tvYwWR2V_B_J4");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-text-main dark:text-white line-clamp-1">Silver Bridal Tiara</p>
+<p class="text-xs text-text-sub dark:text-slate-500">120 sold this month</p>
+</div>
+</div>
+<p class="text-sm font-bold text-text-main dark:text-white">$120</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 border border-slate-100 dark:border-slate-600" data-alt="Thumbnail of minimalist wedding dowry box" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2SJtWTafyu82xeb-SbxQu163PBqdT_ydHENtwxwzHUdmzhDPF_LUV2PIaTU5Hkpt8lPU-jmR287q8nJmmTBRyeSTgOim66ckPJfVb6tK3f4I87BbBAe8dRmnPLxVAJbWBg-9DK4Q92jh516oMzdshl2Tx-NQcUTxarVKeCQ3uTobzFd4zvjd8LGP96xh07jXxJZekV1srzdCP0_7WI-JtBCN0zsnqS8ANnGS8Gx9N6ZUpmkb7uqm_B16QJL8wd65mnRShzWps8pE");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-text-main dark:text-white line-clamp-1">Minimalist Dowry Box</p>
+<p class="text-xs text-text-sub dark:text-slate-500">89 sold this month</p>
+</div>
+</div>
+<p class="text-sm font-bold text-text-main dark:text-white">$210</p>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-5">
+<h3 class="font-bold text-lg text-text-main dark:text-white mb-4">Notifications</h3>
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-start">
+<div class="size-8 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">priority_high</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm text-text-main dark:text-white font-medium">Low Stock Warning</p>
+<p class="text-xs text-text-sub dark:text-slate-400">Variant "Pink Peonies" is running low (Qty: 2).</p>
+<span class="text-[10px] text-text-sub dark:text-slate-500 mt-1">2 mins ago</span>
+</div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="size-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm text-text-main dark:text-white font-medium">New Customer</p>
+<p class="text-xs text-text-sub dark:text-slate-400">Alice Freeman just created an account.</p>
+<span class="text-[10px] text-text-sub dark:text-slate-500 mt-1">1 hour ago</span>
+</div>
+</div>
+<div class="flex gap-3 items-start">
+<div class="size-8 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm text-text-main dark:text-white font-medium">Order Completed</p>
+<p class="text-xs text-text-sub dark:text-slate-400">Order #ORD-7301 has been delivered.</p>
+<span class="text-[10px] text-text-sub dark:text-slate-500 mt-1">3 hours ago</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 text-sm text-primary font-medium border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors">
+                                    View All Notifications
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

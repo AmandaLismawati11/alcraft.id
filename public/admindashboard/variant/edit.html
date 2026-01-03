@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Variant Type - Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-dark": "#1c262d", // A slightly lighter dark for cards
+                        "surface-border": "#283339",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary/30 selection:text-primary">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Side Navigation -->
+<div class="hidden md:flex w-64 flex-col bg-[#111618] border-r border-surface-border">
+<div class="flex h-16 items-center px-6 border-b border-surface-border gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8" data-alt="Admin avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBt9KtSZL49T_y0PwTsFu7uSyPw4zPXJ8nfquM7CcIzCvEaWReQ07pLNU_W1NlahvgqBxt01M5dr7_l_YbD6FLiuFXw_yRhAssPav1ZMYV6zgT114iltP0ph8lrFJIB3hX83fyWRk-GWHYD2e-jD7TSOj53bWB2KX-nEr4Dt2Chq8ZJdmtAyniGVRs0EQxoKLMvVfDQXMh9DYDSd335RqrNS5t8Qsp-AS8k9Py_NPvpoSzReCYtJLbLYrJaCJkk7kRsJNxfZmXSf2A");'></div>
+<h1 class="text-white text-base font-semibold leading-normal">Admin Panel</h1>
+</div>
+<div class="flex flex-col gap-2 p-4 flex-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#9db0b9] hover:bg-surface-border hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db0b9] group-hover:text-white">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#9db0b9] hover:bg-surface-border hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db0b9] group-hover:text-white">inventory_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#9db0b9] hover:bg-surface-border hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db0b9] group-hover:text-white">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#9db0b9] hover:bg-surface-border hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#9db0b9] group-hover:text-white">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<div class="h-px bg-surface-border my-2"></div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-border text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+<div class="p-4 border-t border-surface-border">
+<button class="flex items-center gap-3 px-3 py-2 w-full rounded-lg text-[#9db0b9] hover:text-red-400 hover:bg-red-400/10 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Sign Out</span>
+</button>
+</div>
+</div>
+<!-- Main Content Wrapper -->
+<div class="flex flex-1 flex-col h-full overflow-hidden relative">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between h-16 px-6 border-b border-surface-border bg-background-dark/95 backdrop-blur z-20">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden text-white mr-4">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Breadcrumbs (Desktop) -->
+<div class="hidden md:flex items-center gap-2 text-sm">
+<a class="text-[#9db0b9] hover:text-white transition-colors" href="#">Dashboard</a>
+<span class="text-[#556973] material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-[#9db0b9] hover:text-white transition-colors" href="#">Settings</a>
+<span class="text-[#556973] material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="text-[#9db0b9] hover:text-white transition-colors" href="#">Variants</a>
+<span class="text-[#556973] material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-white font-medium">Edit</span>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4 ml-auto">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#9db0b9] text-[20px]">search</span>
+<input class="bg-surface-dark border border-surface-border text-white text-sm rounded-lg pl-10 pr-4 py-2 w-64 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-[#556973]" placeholder="Search..." type="text"/>
+</div>
+<button class="relative p-2 text-[#9db0b9] hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 border border-surface-border cursor-pointer" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgsJsq_EaYkBhhbx5mu6JBRqDFYoUH6LDne3aeXMAVs0raEG3qqjhlZYUDaNER-_s2u9ccbivFnjuNDv_xTSbXLAQrNSWmx2ZNDdBzSYKgzKzmMlQlgDAwqX2UgBgKNutIBunWPwcZWN_29ahx7UONyrDzVRgqEQBDAxWK2-BSvo0Ab1LH9fHjucdCDfyRILhD5o4kds74mpnMcE_WHrkt3owp_J8xefvd0Y2TUQQ8bOlR6_IGKZMZQqyt1BJMBxyOMZaPLhPpUzg");'></div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 md:p-10">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="text-white text-3xl font-bold tracking-tight">Edit Variant Type</h2>
+<p class="text-[#9db0b9] mt-1 text-sm">Modify variant attributes and manage available options.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-surface-border text-white text-sm font-medium hover:bg-surface-border transition-colors">
+                                Cancel
+                            </button>
+<button class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                                Save Changes
+                            </button>
+</div>
+</div>
+<!-- Main Form Card -->
+<div class="bg-surface-dark border border-surface-border rounded-xl p-6 md:p-8 shadow-sm">
+<!-- General Info Section -->
+<div class="border-b border-surface-border pb-6 mb-6">
+<h3 class="text-white text-lg font-semibold mb-4">General Information</h3>
+<div class="grid gap-6 md:grid-cols-2">
+<label class="flex flex-col gap-2">
+<span class="text-[#9db0b9] text-sm font-medium">Variant Name</span>
+<input class="bg-[#111618] border border-surface-border text-white text-sm rounded-lg p-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-[#556973]" placeholder="e.g. Color, Size" type="text" value="Bouquet Size"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-[#9db0b9] text-sm font-medium">Internal Code (Optional)</span>
+<input class="bg-[#111618] border border-surface-border text-white text-sm rounded-lg p-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-[#556973]" placeholder="e.g. VAR-001" type="text" value="BQ-SIZE-001"/>
+</label>
+</div>
+<!-- Status Toggle -->
+<div class="mt-6 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-white text-sm font-medium">Active Status</span>
+<span class="text-[#9db0b9] text-xs">Enable or disable this variant across the store.</span>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#111618]" role="switch">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
+</button>
+</div>
+</div>
+<!-- Options Management Section -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white text-lg font-semibold">Variant Options</h3>
+<button class="text-primary text-sm font-medium hover:text-primary/80 flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                    Add New Option
+                                </button>
+</div>
+<div class="bg-[#111618] rounded-lg border border-surface-border overflow-hidden">
+<table class="w-full text-left text-sm text-[#9db0b9]">
+<thead class="bg-surface-border text-xs uppercase text-white font-medium">
+<tr>
+<th class="px-4 py-3 w-12 text-center" scope="col">
+<span class="material-symbols-outlined text-[16px] opacity-50">drag_indicator</span>
+</th>
+<th class="px-4 py-3" scope="col">Option Label</th>
+<th class="px-4 py-3 w-32 text-center" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-border">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-dark/50 transition-colors">
+<td class="px-4 py-3 text-center cursor-move">
+<span class="material-symbols-outlined text-[#556973] group-hover:text-white text-[20px]">drag_handle</span>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent border-none text-white text-sm focus:ring-0 p-0 placeholder:text-[#556973]" placeholder="Option Name" type="text" value="Small (Single Stem)"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="text-[#556973] hover:text-red-400 p-1 rounded-md hover:bg-red-400/10 transition-colors" title="Delete Option">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-dark/50 transition-colors">
+<td class="px-4 py-3 text-center cursor-move">
+<span class="material-symbols-outlined text-[#556973] group-hover:text-white text-[20px]">drag_handle</span>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent border-none text-white text-sm focus:ring-0 p-0 placeholder:text-[#556973]" placeholder="Option Name" type="text" value="Medium (Dozen)"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="text-[#556973] hover:text-red-400 p-1 rounded-md hover:bg-red-400/10 transition-colors" title="Delete Option">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-dark/50 transition-colors">
+<td class="px-4 py-3 text-center cursor-move">
+<span class="material-symbols-outlined text-[#556973] group-hover:text-white text-[20px]">drag_handle</span>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent border-none text-white text-sm focus:ring-0 p-0 placeholder:text-[#556973]" placeholder="Option Name" type="text" value="Large (Bouquet)"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="text-[#556973] hover:text-red-400 p-1 rounded-md hover:bg-red-400/10 transition-colors" title="Delete Option">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- New Empty Row (Simulated focus state) -->
+<tr class="group hover:bg-surface-dark/50 transition-colors bg-primary/5">
+<td class="px-4 py-3 text-center cursor-move">
+<span class="material-symbols-outlined text-[#556973] group-hover:text-white text-[20px]">drag_handle</span>
+</td>
+<td class="px-4 py-3">
+<input autofocus="" class="w-full bg-transparent border-none text-white text-sm focus:ring-0 p-0 placeholder:text-[#556973]" placeholder="Type new option here..." type="text"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="text-[#556973] hover:text-red-400 p-1 rounded-md hover:bg-red-400/10 transition-colors" title="Delete Option">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-3 border-t border-surface-border bg-surface-dark/30">
+<button class="w-full py-2 border-2 border-dashed border-surface-border rounded-lg text-[#9db0b9] text-sm font-medium hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">add_circle</span>
+                                        Add Another Option
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="border border-red-900/30 rounded-xl p-6 bg-red-900/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div>
+<h3 class="text-red-400 text-sm font-bold uppercase tracking-wider">Danger Zone</h3>
+<p class="text-[#9db0b9] text-sm mt-1">Deleting this variant type will remove it from all associated products.</p>
+</div>
+<button class="px-4 py-2 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 text-sm font-medium hover:bg-red-500 hover:text-white transition-colors">
+                            Delete Variant Type
+                        </button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

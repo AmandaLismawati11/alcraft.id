@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>View Category Details</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-dark": "#1a262d",
+                        "border-dark": "#283339",
+                        "text-secondary": "#9db0b9",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme consistency */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101c22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283339; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4b54; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 bg-[#111618] border-r border-border-dark flex-shrink-0 flex flex-col h-full hidden lg:flex">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10" data-alt="Admin profile abstract gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzJf3hJhlAVkuH0QteYlEincECN8Luy7yGkp0lEF_7tTTVwG-JYy8Ss9I4tj9wU0lm6KQBBaQbIWxebaCRM-Cm62KIDfT-jWioEWK-7RSnqwLYarcsM91zMdMAUh-Y-Aive4XlfAmMx15F1VfYQrRqfEVmNuDWsgAiQosTQvmHD4EWhozMNA7zwACIwOtGtu64Ol1f8FdTEINalXc7tdrnO_-9uv4P2-hutaa1wa15i74WuH9Qs6HLL2bRsBoHYWHphBo8uyCQN9o");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Admin Panel</h1>
+<p class="text-text-secondary text-sm font-normal leading-normal">E-commerce</p>
+</div>
+</div>
+<nav class="flex-1 px-4 flex flex-col gap-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Products</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-dark text-white" href="#">
+<span class="material-symbols-outlined text-primary fill-1">category</span>
+<p class="text-sm font-medium leading-normal text-primary">Categories</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">shopping_cart</span>
+<p class="text-sm font-medium leading-normal">Orders</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary">group</span>
+<p class="text-sm font-medium leading-normal">Customers</p>
+</a>
+</nav>
+<div class="p-4 border-t border-border-dark">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:text-white hover:bg-surface-dark transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Sign Out</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top Nav -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark px-6 py-3 bg-[#111618]">
+<div class="flex items-center gap-4 lg:hidden">
+<button class="text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div class="flex items-center gap-8 w-full">
+<!-- Mobile Logo -->
+<div class="lg:hidden flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-primary">diamond</span>
+<h2 class="text-lg font-bold leading-tight">Admin</h2>
+</div>
+<!-- Desktop Title (Hidden on mobile) -->
+<div class="hidden lg:flex items-center gap-4 text-white">
+<h2 class="text-lg font-bold leading-tight">View Category</h2>
+</div>
+<!-- Search -->
+<label class="flex flex-col min-w-40 !h-10 max-w-64 ml-auto lg:ml-0">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-text-secondary flex border-none bg-surface-dark items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-surface-dark focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center justify-end gap-4 ml-8">
+<button class="text-text-secondary hover:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border-2 border-surface-dark" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAf3YGfBmuoSFFrc27iMl_tLz8NFdSU9qgJ_yI7KXaQ_dRJIGis5FUHYIKQn9jL1Aaht5U7S4Fz6lZHfDhAyDCWl5BxdHQSphdlxCu8yD91g_C8TMWzLD6eBGpiF12OjhUTRtsaYEpEPUZZc_UKOE8-y60fFQNkVaTI4P6RbbyjJAezn2KuWTn0y0xhi6qDfvVU45k9zQFAPATX2meMQWDQv9ntRWHwmTtt-IKkKZv0ZQUsx4LatR0ZfZpFDRLbbP7oGFC6nMwpyTg");'></div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-y-auto p-4 lg:p-10">
+<div class="max-w-6xl mx-auto flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 items-center text-sm">
+<a class="text-text-secondary hover:text-primary transition-colors font-medium" href="#">Home</a>
+<span class="material-symbols-outlined text-text-secondary text-[16px]">chevron_right</span>
+<a class="text-text-secondary hover:text-primary transition-colors font-medium" href="#">Categories</a>
+<span class="material-symbols-outlined text-text-secondary text-[16px]">chevron_right</span>
+<span class="text-white font-medium">Wedding Dowries</span>
+</div>
+<!-- Page Heading & Actions -->
+<div class="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-border-dark">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h1 class="text-white text-3xl font-bold leading-tight tracking-tight">Wedding Dowries</h1>
+<span class="px-2 py-0.5 rounded text-xs font-semibold bg-green-500/20 text-green-400 border border-green-500/30">Active</span>
+</div>
+<p class="text-text-secondary text-base">Category ID: #CAT-8832</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 px-4 h-10 rounded-lg border border-border-dark bg-transparent text-white text-sm font-medium hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Audit Log</span>
+</button>
+<button class="flex items-center justify-center gap-2 px-4 h-10 rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-600 transition-colors shadow-[0_0_15px_rgba(19,164,236,0.3)]">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+<span>Edit Category</span>
+</button>
+</div>
+</div>
+<!-- Info Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Details Card -->
+<div class="lg:col-span-2 flex flex-col gap-6 bg-[#111618] rounded-xl border border-border-dark p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row gap-6">
+<div class="shrink-0">
+<div class="w-full sm:w-40 aspect-square rounded-lg bg-surface-dark border border-border-dark flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="Category thumbnail showing elegant wedding items" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAafWKtM-C3roeogvTWfKQC3ps9NiZ5hl3D7EI03TNzGKSgX9QTbXBmBvvgT9YxScUDc8zJrmLMHQVQfrPkT33WE39GpW1IPVTg0oUNP4_SrXIpGfKt96PAaB7jSjBblNoCbSCB_TW_VZzjiJMK8uoL2zviTWZWg23UAirw9B3POw0oABQBjPoJsDSTP_OlGTwuFbo2mDinumLgzekA5hSOwMd9py22Ef9nyowtDegEojJ1ayGaGU4QLwixqRz7Y6g1VqqSGKbLWHI");'></div>
+</div>
+</div>
+<div class="flex flex-col gap-4 flex-1">
+<div>
+<h3 class="text-white text-lg font-semibold mb-2">Description</h3>
+<p class="text-text-secondary text-sm leading-relaxed">
+                                        Our Wedding Dowries collection features curated sets of traditional and modern wedding gifts. This category includes velvet boxes, gold-plated accessory sets, and ceremonial trays designed to add elegance to the special occasion.
+                                    </p>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div>
+<p class="text-text-secondary text-xs uppercase tracking-wider font-semibold">Slug</p>
+<p class="text-white font-medium">/wedding-dowries</p>
+</div>
+<div>
+<p class="text-text-secondary text-xs uppercase tracking-wider font-semibold">Parent Category</p>
+<p class="text-primary font-medium hover:underline cursor-pointer">Ceremonial &amp; Gifts</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats Stack -->
+<div class="flex flex-col gap-4">
+<div class="flex-1 bg-[#111618] rounded-xl border border-border-dark p-5 flex flex-col justify-center gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<p class="text-text-secondary text-sm font-medium">Total Products</p>
+</div>
+<p class="text-white text-3xl font-bold">124</p>
+<p class="text-green-400 text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                                +12 this month
+                            </p>
+</div>
+<div class="flex-1 bg-[#111618] rounded-xl border border-border-dark p-5 flex flex-col justify-center gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-text-secondary">calendar_today</span>
+<p class="text-text-secondary text-sm font-medium">Last Updated</p>
+</div>
+<p class="text-white text-xl font-bold">Oct 20, 2023</p>
+<p class="text-text-secondary text-xs">by Admin User</p>
+</div>
+</div>
+</div>
+<!-- Products Table Section -->
+<div class="flex flex-col gap-4 mt-2">
+<div class="flex items-center justify-between">
+<h3 class="text-white text-xl font-bold">Associated Products</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-text-secondary text-[20px]">search</span>
+<input class="bg-[#111618] border border-border-dark rounded-lg pl-9 pr-3 py-1.5 text-sm text-white focus:ring-1 focus:ring-primary focus:border-primary placeholder:text-text-secondary/70 w-64" placeholder="Filter products..." type="text"/>
+</div>
+<button class="p-1.5 rounded-lg border border-border-dark bg-[#111618] text-text-secondary hover:text-white hover:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="bg-[#111618] rounded-xl border border-border-dark overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-surface-dark border-b border-border-dark text-text-secondary font-medium uppercase text-xs tracking-wider">
+<tr>
+<th class="px-6 py-4">Image</th>
+<th class="px-6 py-4">Product Name</th>
+<th class="px-6 py-4">SKU</th>
+<th class="px-6 py-4 text-right">Price</th>
+<th class="px-6 py-4">Stock Status</th>
+<th class="px-6 py-4 text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-dark/50 transition-colors group">
+<td class="px-6 py-3">
+<div class="size-12 rounded bg-surface-dark bg-cover bg-center border border-border-dark" data-alt="Red Velvet Box Product" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVKjMKnHdur_vKzqLtXhHjtkSCDXajvNk3ZeQgh3w1DYK-UrqgoeFQm9lDyImaNQc3HC7yyE73iUt4U9yqgcQ3F6AZCsOh93bPtK2Pm5MOQ9owG5sJOBWe8x_xEIKKdf-kAjgDletJPt2vuipNcnxgJN0wIdu5mj1dLZBqSTI2R2Y0jOmT4UrauVHcSVBd4kad3C8ZREheYoLkBDZ-lwOUqyIjHi2mJYZF2jnL32tY3So3Jn-lBkan8J6jRAHESFSqwBRPf1HUxTA");'></div>
+</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="text-white font-medium">Luxury Red Velvet Box</span>
+<span class="text-text-secondary text-xs">Gifts</span>
+</div>
+</td>
+<td class="px-6 py-3 text-text-secondary">#WD-001-RED</td>
+<td class="px-6 py-3 text-white font-medium text-right">$45.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+<span class="size-1.5 rounded-full bg-green-400"></span>
+                                                In Stock (84)
+                                            </span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="text-text-secondary hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-dark/50 transition-colors group">
+<td class="px-6 py-3">
+<div class="size-12 rounded bg-surface-dark bg-cover bg-center border border-border-dark" data-alt="Gold Accessory Set Product" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAI3TMNfG7TnyLiYp8vlD6fNihRDSk6jZYGOIucSt6yaMTFfssQBsUPNgw7d2WzE0STIBzjq-f7SuqqZN3KriQ-2P4vaB6ESXQNi2szkkfs1chV0vSgLdNls1Nn_gBXQwhRDTQYLuHB5Oc-6KqsMCZc_idsNs_-E5KKoHhWl_6QJWr4RdZhGrwvJcwjw3M4uVh48pVsw5viNnQnLutc2INV-3vG9nOAeioeD4tDBE-IUUrNzvbItwCRjIdUtp-pvp5IlKSZ8NHFZ_k");'></div>
+</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="text-white font-medium">Gold Plated Accessory Set</span>
+<span class="text-text-secondary text-xs">Jewelry</span>
+</div>
+</td>
+<td class="px-6 py-3 text-text-secondary">#WD-004-GLD</td>
+<td class="px-6 py-3 text-white font-medium text-right">$120.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+<span class="size-1.5 rounded-full bg-yellow-400"></span>
+                                                Low Stock (5)
+                                            </span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="text-text-secondary hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-dark/50 transition-colors group">
+<td class="px-6 py-3">
+<div class="size-12 rounded bg-surface-dark bg-cover bg-center border border-border-dark" data-alt="Silk Scarf Product" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQbjJQwEnyC8r_knC9JrvGzi0P6KjNwAYe83T4nfQH3gmoG-_zOTn5JRv9aVmNTCIz-5rvK8NSBQai30xuCurBclzGAbhi7KMpUwmtxClqx4Xyt3hKHo8sj-FHLLcWAuIWfFi1KUEpIIvXwWdR78AWyHgek3aC-sgEs3nj7pSyW7pJ0UfocxbKzaVK6VofBPR3nRgQoTnjOLuH6Wd4mMSEiUzPhU_ohra69d3NtWJXM6LRSjZkf90oOgowApMaG9UzoDjQ7-uEjU8");'></div>
+</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="text-white font-medium">Embroidered Silk Scarf</span>
+<span class="text-text-secondary text-xs">Textiles</span>
+</div>
+</td>
+<td class="px-6 py-3 text-text-secondary">#WD-012-SLK</td>
+<td class="px-6 py-3 text-white font-medium text-right">$85.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20">
+<span class="size-1.5 rounded-full bg-red-400"></span>
+                                                Out of Stock
+                                            </span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="text-text-secondary hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-dark/50 transition-colors group">
+<td class="px-6 py-3">
+<div class="size-12 rounded bg-surface-dark bg-cover bg-center border border-border-dark" data-alt="Ceremonial Tray Product" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxR8eqs0U-wlL3sJr3QavjnQWZOIGSoDFDfpA6n5-QhWQ6bMh5kJK1JsfUc0iZoIzBfJ4OWNTEoxn8Czmy3vYaJVKBMMtGPpPwEOSDHeCeAKL0rsn3OgwRif6vhkM57nM4J4NiZTTw6EosdHadteoE1xcKzV6NudiHU2-KBY5AVMm7DIni8BnZ0BXj0D7mJakg4IuR7bmGOREnma31-RsAIQNigWHaz1WXlyT3IiiqE7U7Hdf7wS7M_9WtuaOVODUYwERq7ktI450");'></div>
+</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="text-white font-medium">Silver Ceremonial Tray</span>
+<span class="text-text-secondary text-xs">Decor</span>
+</div>
+</td>
+<td class="px-6 py-3 text-text-secondary">#WD-021-SLV</td>
+<td class="px-6 py-3 text-white font-medium text-right">$150.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+<span class="size-1.5 rounded-full bg-green-400"></span>
+                                                In Stock (12)
+                                            </span>
+</td>
+<td class="px-6 py-3 text-center">
+<button class="text-text-secondary hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between px-6 py-4 bg-surface-dark border-t border-border-dark">
+<p class="text-sm text-text-secondary">Showing <span class="text-white font-medium">1-4</span> of <span class="text-white font-medium">124</span> items</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded border border-border-dark text-text-secondary text-sm disabled:opacity-50 hover:bg-[#111618] hover:text-white transition-colors">Previous</button>
+<button class="px-3 py-1 rounded border border-border-dark text-text-secondary text-sm hover:bg-[#111618] hover:text-white transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

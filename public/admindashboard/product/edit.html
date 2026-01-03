@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Product Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-dark": "#1c2a33", // Slightly lighter than bg-dark for cards
+                        "surface-darker": "#162229", // Input fields
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-x-hidden antialiased">
+<div class="flex min-h-screen w-full">
+<aside class="hidden w-64 flex-col border-r border-[#283339] bg-background-dark md:flex fixed h-full z-10">
+<div class="flex h-16 items-center gap-2 px-6 border-b border-[#283339]">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">local_florist</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight text-white">BlossomAdmin</h2>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<nav class="grid gap-1 px-4 text-sm font-medium">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/20 px-3 py-2 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined fill-1">inventory_2</span>
+                        Products
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+                        Orders
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+                        Customers
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                        Analytics
+                    </a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</nav>
+</div>
+<div class="border-t border-[#283339] p-4">
+<div class="flex items-center gap-3 rounded-lg px-3 py-2 text-[#9db0b9]">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 shrink-0" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAo4bRnh4fWrc3W0aQNiSBONiC18BKOCXDVSwzwcWte8143AZHtG0FpufqHUIRVFcGWoCGM44x9a_HHBu7ZydjShbOva7L20n53yvzcxAU2w9wh9ykuZPBnd8YedpjpZPVf3d5NeaikshX4IUij4fJ5SHLJJ1v4GwNfQP94oJ_Fb3tzqxbwM4luWj9X3b15cdCQDJvL9OvqSvJrCcS864A0Xt_JwMjtJXSZS4RT6H70FVXaiEPWRvR_r1b1xSP1JCjz2XZgsziu-iw");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Tom Cook</span>
+<span class="text-xs">Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex flex-1 flex-col md:pl-64">
+<header class="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-[#283339] bg-background-dark/80 backdrop-blur px-6">
+<span class="material-symbols-outlined md:hidden text-[#9db0b9]">menu</span>
+<div class="w-full flex-1">
+<form>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 h-4 w-4 text-[#9db0b9]">search</span>
+<input class="flex h-10 w-full md:w-[400px] rounded-lg border-none bg-[#283339] pl-10 pr-4 text-sm text-white placeholder:text-[#9db0b9] focus:ring-2 focus:ring-primary focus:ring-offset-0" placeholder="Search products, orders..." type="search"/>
+</div>
+</form>
+</div>
+<button class="rounded-full size-10 flex items-center justify-center hover:bg-[#283339] text-[#9db0b9]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<div class="flex-1 space-y-8 p-4 md:p-8 pt-6">
+<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-sm text-[#9db0b9]">
+<a class="hover:text-white transition-colors" href="#">Products</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-white">Edit Product</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-white">Edit Product Details</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-[#283339] text-white text-sm font-bold hover:bg-[#344149] transition-colors border border-[#3e4a52]">
+                            Discard
+                        </button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-colors shadow-[0_0_15px_rgba(19,164,236,0.3)]">
+                            Save Changes
+                        </button>
+</div>
+</div>
+<div class="grid gap-6 lg:grid-cols-3">
+<div class="space-y-6 lg:col-span-2">
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<h3 class="mb-4 text-lg font-semibold text-white">Product Information</h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Product Name</label>
+<input class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white placeholder:text-[#586872] focus:ring-1 focus:ring-primary" placeholder="e.g. Red Rose Bouquet" value="Luxurious Red Rose Bouquet"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Description</label>
+<div class="rounded-lg border border-[#283339] bg-[#111618]">
+<div class="flex items-center gap-1 border-b border-[#283339] p-2">
+<button class="rounded p-1 hover:bg-[#283339] text-[#9db0b9]"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="rounded p-1 hover:bg-[#283339] text-[#9db0b9]"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="rounded p-1 hover:bg-[#283339] text-[#9db0b9]"><span class="material-symbols-outlined text-[20px]">format_underlined</span></button>
+<div class="h-4 w-px bg-[#283339] mx-1"></div>
+<button class="rounded p-1 hover:bg-[#283339] text-[#9db0b9]"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="rounded p-1 hover:bg-[#283339] text-[#9db0b9]"><span class="material-symbols-outlined text-[20px]">link</span></button>
+</div>
+<textarea class="min-h-[160px] w-full resize-none border-none bg-transparent p-3 text-sm text-white focus:ring-0" placeholder="Product description...">A stunning arrangement of 24 red roses, hand-tied with premium silk ribbon. Perfect for anniversaries, Valentine's Day, or simply to say "I love you". This bouquet features long-stemmed Ecuadorian roses known for their vibrant color and long vase life.</textarea>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<div class="mb-5 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-semibold text-white">Product Media</h3>
+<p class="text-sm text-[#9db0b9]">Manage images and edit visuals.</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg bg-[#283339] px-3 py-2 text-sm font-medium text-white hover:bg-[#344149] transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_link</span>
+                                    Add from URL
+                                </button>
+</div>
+<div class="group relative mb-6 overflow-hidden rounded-lg border border-[#283339] bg-[#111618]">
+<div class="relative flex h-[400px] w-full items-center justify-center bg-[radial-gradient(#283339_1px,transparent_1px)] [background-size:16px_16px]">
+<img class="h-full w-full object-contain p-4" data-alt="Main product image showing a large red rose bouquet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvg9xfSyOBvFTt-ZnLAMWKyDRW3gmLGjGaLrfW2CkgvOX-7hsmEbYxZ0Rr8mMVys81hYDvPkWiZAXDKSKpkv-fPJLKJMO3dGFi1nC51vuhhiEC_oH0WEuOa4s7VTVRv-ZkyO1yESVF6rgW2csTgwTPWWbz3HH2sIT9NzzUHrNdRAGgZzCLhTZKeFmxd3fTvBWHVahJmLzeK2WzfU86umj11mUrjEUo68gokG56mjkFlAv826qQ8BB-04n42hIDAgX2dnQ8jXZPltc"/>
+<div class="absolute left-4 top-4 rounded bg-primary/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-lg backdrop-blur-sm">
+                                        Main Image
+                                    </div>
+</div>
+<div class="flex items-center justify-between border-t border-[#283339] bg-[#162229] px-4 py-3">
+<div class="flex items-center gap-2">
+<button class="group flex flex-col items-center justify-center rounded p-2 hover:bg-[#283339] text-[#9db0b9] hover:text-white transition-colors" title="Rotate Left">
+<span class="material-symbols-outlined text-[20px]">rotate_left</span>
+</button>
+<button class="group flex flex-col items-center justify-center rounded p-2 hover:bg-[#283339] text-[#9db0b9] hover:text-white transition-colors" title="Rotate Right">
+<span class="material-symbols-outlined text-[20px]">rotate_right</span>
+</button>
+<div class="mx-1 h-6 w-px bg-[#283339]"></div>
+<button class="group flex flex-col items-center justify-center rounded p-2 hover:bg-[#283339] text-[#9db0b9] hover:text-white transition-colors" title="Flip Horizontal">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+</button>
+<button class="group flex flex-col items-center justify-center rounded p-2 hover:bg-[#283339] text-[#9db0b9] hover:text-white transition-colors" title="Flip Vertical">
+<span class="material-symbols-outlined text-[20px]">swap_vert</span>
+</button>
+<div class="mx-1 h-6 w-px bg-[#283339]"></div>
+<button class="group flex flex-col items-center justify-center rounded p-2 hover:bg-[#283339] text-[#9db0b9] hover:text-white transition-colors" title="Crop">
+<span class="material-symbols-outlined text-[20px]">crop</span>
+</button>
+<button class="group flex flex-col items-center justify-center rounded p-2 hover:bg-[#283339] text-[#9db0b9] hover:text-white transition-colors" title="Adjust">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-sm font-medium text-[#9db0b9] hover:text-white hover:underline decoration-primary underline-offset-4 decoration-2">Replace</button>
+<button class="flex items-center gap-1.5 rounded-md bg-red-500/10 px-3 py-1.5 text-xs font-bold text-red-500 hover:bg-red-500/20 transition-colors">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+                                            Remove
+                                        </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 sm:grid-cols-5">
+<div class="relative aspect-square cursor-pointer overflow-hidden rounded-lg border-2 border-primary shadow-[0_0_0_4px_rgba(19,164,236,0.1)]">
+<img class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvg9xfSyOBvFTt-ZnLAMWKyDRW3gmLGjGaLrfW2CkgvOX-7hsmEbYxZ0Rr8mMVys81hYDvPkWiZAXDKSKpkv-fPJLKJMO3dGFi1nC51vuhhiEC_oH0WEuOa4s7VTVRv-ZkyO1yESVF6rgW2csTgwTPWWbz3HH2sIT9NzzUHrNdRAGgZzCLhTZKeFmxd3fTvBWHVahJmLzeK2WzfU86umj11mUrjEUo68gokG56mjkFlAv826qQ8BB-04n42hIDAgX2dnQ8jXZPltc"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+</div>
+<div class="group relative aspect-square cursor-pointer overflow-hidden rounded-lg border border-[#283339] bg-[#111618]">
+<img class="h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxP1SxIyGFsdTEqXk_EGrSVFAFVFVuv9w-_dLX69vrHXBOrnADH32cUh4pZTvEFIOx2NaNxKvgUxHv9ztSp6p3MrYqiIiPs6KG29Pb3H_qzPRl5av1YnVcKK67o5j6nt-y6XI1CX8_eGgRMj5jh51w4XBiaCN7ykgRphBNyxnvkHDTaRrAI0cCs4GSIsLdNcZ_ik5FZMiPZ8-d-yQpJ0r90okdMEPhWKCLhMdJUEAkw-k0H2bnOz91rok07E9JDSI_Lu6hg8w-udc"/>
+<div class="absolute right-1 top-1 flex opacity-0 transition-opacity group-hover:opacity-100">
+<button class="rounded bg-black/50 p-1 text-white hover:bg-red-500"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 pointer-events-none">
+<span class="material-symbols-outlined text-white drop-shadow-md">drag_indicator</span>
+</div>
+</div>
+<div class="group relative aspect-square cursor-pointer overflow-hidden rounded-lg border border-[#283339] bg-[#111618]">
+<img class="h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxmF3ORNrrqUSVayvE50K8jxp10tNgYQnBl_Hc_uWyI_d3buz-VjeoXqeX6YGH6t0gJqoc3is6kdpBe6gmWvac2NXk3cdfHdpyZRk2swD2jSN4oSHXzvPat1H0jG8W1beFh1zIEg6FILyhYLOca5uPR-eER8mOXsxanSfwRcRQ_nEk9MRHpF5msCBaG7xp_UWopDrF79424noDoHsHSx7Xq3uDlbCzgt3N6P6DeMjae7gssWJ9yJcJ2eKXRsvSgyJypU7QrRzy_78"/>
+<div class="absolute right-1 top-1 flex opacity-0 transition-opacity group-hover:opacity-100">
+<button class="rounded bg-black/50 p-1 text-white hover:bg-red-500"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 pointer-events-none">
+<span class="material-symbols-outlined text-white drop-shadow-md">drag_indicator</span>
+</div>
+</div>
+<div class="group relative aspect-square cursor-pointer overflow-hidden rounded-lg border border-[#283339] bg-[#111618]">
+<img class="h-full w-full object-cover opacity-70 transition-opacity group-hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ihSfiQSril85iwL0su6rD6wOmVukXvcZiR9KL1DU8RDzMvgIdGUSXZ8RTUuOPHPgEy6vSJu6MdaWCnLs3hpQskOT6XTyGzeVZyY6q_ghRD3B-R53-VQg9GaIFJXfmJjos5bs7D3J9Nx28HnswxnWyU8rY_xunOtxCQ5jlpU83u4GzjrLzfJJgshMWNJHqAcvaWadtgBwJFOwA-6ahHnnuh-3AWZUtR4ofpZ6NTyWsII6ud5eh8lLmm2P4An8qpiy7y5xkkjZC6c"/>
+<div class="absolute right-1 top-1 flex opacity-0 transition-opacity group-hover:opacity-100">
+<button class="rounded bg-black/50 p-1 text-white hover:bg-red-500"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 pointer-events-none">
+<span class="material-symbols-outlined text-white drop-shadow-md">drag_indicator</span>
+</div>
+</div>
+<label class="group relative flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#3e4a52] bg-[#162229]/50 transition-all hover:border-primary hover:bg-[#162229]">
+<div class="rounded-full bg-[#283339] p-2.5 transition-colors group-hover:bg-primary/20 group-hover:text-primary">
+<span class="material-symbols-outlined text-[#9db0b9] group-hover:text-primary">cloud_upload</span>
+</div>
+<span class="mt-2 text-xs font-medium text-[#9db0b9] group-hover:text-white">Upload</span>
+<input accept="image/*" class="hidden" multiple="" type="file"/>
+</label>
+</div>
+</div>
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<h3 class="mb-4 text-lg font-semibold text-white">Pricing &amp; Inventory</h3>
+<div class="grid gap-6 md:grid-cols-2">
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Base Price ($)</label>
+<input class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white focus:ring-1 focus:ring-primary" type="number" value="129.00"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Discount Price ($)</label>
+<input class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white focus:ring-1 focus:ring-primary" placeholder="0.00" type="number"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">SKU (Stock Keeping Unit)</label>
+<input class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white focus:ring-1 focus:ring-primary" value="ROS-RED-24"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Barcode (ISBN, UPC, GTIN)</label>
+<input class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white focus:ring-1 focus:ring-primary" value="123456789012"/>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<input checked="" class="h-4 w-4 rounded border-[#283339] bg-[#111618] text-primary focus:ring-0 focus:ring-offset-0" id="track-inventory" type="checkbox"/>
+<label class="text-sm text-white select-none" for="track-inventory">Track quantity</label>
+</div>
+</div>
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="text-lg font-semibold text-white">Variants</h3>
+<button class="text-sm font-medium text-primary hover:text-primary/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Variant
+                                </button>
+</div>
+<div class="rounded-lg border border-[#283339] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-[#111618] text-[#9db0b9]">
+<tr>
+<th class="px-4 py-3 font-medium">Variant</th>
+<th class="px-4 py-3 font-medium">Price</th>
+<th class="px-4 py-3 font-medium">Quantity</th>
+<th class="px-4 py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#283339]">
+<tr class="group hover:bg-[#162025]">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-gray-700 bg-cover" data-alt="Small red rose variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBu1O07cTqP-2Y1ZhSiOmm0HipoFMDKkKeYflladIPKHL2Pl-jNuiHptsinGXnPQqr9-aNtGEPY9yqx4Dv7vXWH2VOtjuPM2B_DiO4U0Ze4YgQ7Mq1F3uNA92yvqsxrK6TCBp1AD7HC-rksbJsxlP2bRX85rL_UDAkn2zCZwL0DXZJPPA9a0Sym8PBPxWPsUb69xetlwBw8PO2PpCVDjiqQw08JPsML2-F2zNY40LmaaZeVa-t1ryaTitZuGAM0LvSzJZIV0TAGjFk");'></div>
+<span class="font-medium text-white">Red / Small (12 Roses)</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="h-8 w-24 rounded border-none bg-[#111618] px-2 text-right text-sm text-white focus:ring-1 focus:ring-primary" value="$89.00"/>
+</td>
+<td class="px-4 py-3">
+<input class="h-8 w-20 rounded border-none bg-[#111618] px-2 text-right text-sm text-white focus:ring-1 focus:ring-primary" value="45"/>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-[#9db0b9] hover:text-white"><span class="material-symbols-outlined">edit</span></button>
+</td>
+</tr>
+<tr class="group hover:bg-[#162025]">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-gray-700 bg-cover" data-alt="Large red rose variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFFWDeiZxFvR9mEwOrAxHjAcQJ3sxJVVCCIRUnyxfvrTd6bqyrld3qCxhTxZJX1WQ53BtnkWoCnAZBbvNespNywVqgi2y8PXgRG4FbseAhsxWLcQkeIUwGLVavpnZqCqTkCBAJguOQsVghVJBGKT4tZqlQHcpCzqzKJsOgxZdL-J4WKVnAmzawOa7Fa1SU_mF3huXUKNxV6HuLxR4MiaEx3FN8BZ8jVzbiV11Lx_B9EIAH0VfYo50_wusMJZcLXbCKhNqdNzc-JdI");'></div>
+<span class="font-medium text-white">Red / Large (24 Roses)</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="h-8 w-24 rounded border-none bg-[#111618] px-2 text-right text-sm text-white focus:ring-1 focus:ring-primary" value="$129.00"/>
+</td>
+<td class="px-4 py-3">
+<input class="h-8 w-20 rounded border-none bg-[#111618] px-2 text-right text-sm text-white focus:ring-1 focus:ring-primary" value="12"/>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-[#9db0b9] hover:text-white"><span class="material-symbols-outlined">edit</span></button>
+</td>
+</tr>
+<tr class="group hover:bg-[#162025]">
+<td class="px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-gray-700 bg-cover" data-alt="White rose variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCo2LbqJfQzvWROhEng9srnl-y75LAfmjZPQ-697G9eDSOZDEWX47PC8gfsP6XgSdW9QOVoM9WH9tBQ5N1OlK3YHAccs8Mk55C2IvQEOyAchTqtEYPmW4JXn4JfUO4JpWV3U35zszJA3wHpbEzDWO7iRer0blhKeN5NNp-vC6QSjAP7-7peNVfXuaAwssis__tVu7CA8ss0bmPPskZgHVoL_CRDG1NABGB55dQmbdjblSix_Hdeg57LXEGgWUxPc-Pr2wRW1A6pfD0");'></div>
+<span class="font-medium text-white">White / Small (12 Roses)</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="h-8 w-24 rounded border-none bg-[#111618] px-2 text-right text-sm text-white focus:ring-1 focus:ring-primary" value="$95.00"/>
+</td>
+<td class="px-4 py-3">
+<input class="h-8 w-20 rounded border-none bg-[#111618] px-2 text-right text-sm text-white focus:ring-1 focus:ring-primary" value="0"/>
+</td>
+<td class="px-4 py-3 text-right">
+<button class="text-[#9db0b9] hover:text-white"><span class="material-symbols-outlined">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<h3 class="mb-4 text-lg font-semibold text-white">Status</h3>
+<div class="flex items-center justify-between rounded-lg border border-[#283339] bg-[#111618] p-3">
+<div class="flex items-center gap-2">
+<div class="h-2.5 w-2.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+<span class="text-sm font-medium text-white">Active</span>
+</div>
+<select class="bg-transparent text-sm text-[#9db0b9] border-none focus:ring-0 cursor-pointer">
+<option>Change</option>
+<option>Draft</option>
+<option>Archived</option>
+</select>
+</div>
+<div class="mt-4 space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Product Availability</label>
+<div class="flex items-center justify-between border-t border-[#283339] py-2">
+<span class="text-sm text-white">Online Store</span>
+<span class="material-symbols-outlined text-green-500 text-[20px]">check_circle</span>
+</div>
+<div class="flex items-center justify-between border-t border-[#283339] py-2">
+<span class="text-sm text-white">Facebook Shop</span>
+<span class="material-symbols-outlined text-green-500 text-[20px]">check_circle</span>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<h3 class="mb-4 text-lg font-semibold text-white">Organization</h3>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Category</label>
+<select class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white focus:ring-1 focus:ring-primary">
+<option>Bouquets</option>
+<option>Vases</option>
+<option>Accessories</option>
+<option>Wedding Dowries</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Vendor</label>
+<input class="flex h-10 w-full rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white placeholder:text-[#586872] focus:ring-1 focus:ring-primary" value="Blossom House"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Collections</label>
+<div class="flex h-10 w-full items-center rounded-lg border-none bg-[#111618] px-3 py-2 text-sm text-white focus-within:ring-1 focus-within:ring-primary">
+<span class="mr-2 rounded bg-primary/20 px-1.5 py-0.5 text-xs font-medium text-primary">Best Sellers</span>
+<input class="bg-transparent w-full border-none p-0 focus:ring-0 placeholder:text-[#586872]" placeholder="Search collections..."/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#9db0b9]">Tags</label>
+<div class="flex min-h-[40px] w-full flex-wrap gap-2 rounded-lg bg-[#111618] p-2 focus-within:ring-1 focus-within:ring-primary">
+<span class="inline-flex items-center gap-1 rounded bg-[#283339] px-2 py-1 text-xs font-medium text-white">
+                                            Wedding
+                                            <button class="ml-1 text-[#9db0b9] hover:text-white"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 rounded bg-[#283339] px-2 py-1 text-xs font-medium text-white">
+                                            Romantic
+                                            <button class="ml-1 text-[#9db0b9] hover:text-white"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 rounded bg-[#283339] px-2 py-1 text-xs font-medium text-white">
+                                            Premium
+                                            <button class="ml-1 text-[#9db0b9] hover:text-white"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<input class="bg-transparent border-none p-0 text-sm text-white focus:ring-0 placeholder:text-[#586872] w-20" placeholder="Add..."/>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-[#283339] bg-surface-dark p-6 shadow-sm">
+<div class="mb-2 flex items-center justify-between">
+<h3 class="text-lg font-semibold text-white">Search Engine Listing</h3>
+<button class="text-xs text-primary hover:underline">Edit SEO</button>
+</div>
+<p class="mb-4 text-sm text-[#9db0b9]">Preview of how your product will appear in search results.</p>
+<div class="rounded bg-[#111618] p-3 border border-[#283339]">
+<div class="mb-1 text-xs text-[#9db0b9]">https://blossomstore.com/products/luxurious-red-rose-bouquet</div>
+<div class="mb-1 text-lg font-medium text-primary cursor-pointer hover:underline truncate">Luxurious Red Rose Bouquet - Premium Flowers</div>
+<div class="text-sm text-[#9db0b9] line-clamp-2">Buy the Luxurious Red Rose Bouquet online. Features 24 long-stemmed Ecuadorian roses perfect for any romantic occasion. Fast delivery available.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

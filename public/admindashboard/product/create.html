@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Product - Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "card-dark": "#1c2327",
+                        "border-dark": "#283339",
+                        "input-bg-dark": "#111618",
+                        "text-secondary": "#9db0b9"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111618; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283339; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4b54; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark px-6 py-3 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">spa</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Admin Panel</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="hidden md:flex items-center gap-4 text-sm font-medium text-slate-500 dark:text-text-secondary">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-slate-900 dark:text-white" href="#">Products</a>
+<a class="hover:text-primary transition-colors" href="#">Orders</a>
+<a class="hover:text-primary transition-colors" href="#">Customers</a>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-border-dark"></div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-slate-200 dark:border-border-dark" data-alt="User profile avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDuNWL-o-2POG95yFzrPARNv6hKhSMp5JYamXPAXNE6W6y0BhzdzC_y284Mft9lfqa44LfhAdmB3IJa8ScCJc2vXXm4zj90j-0L1G6MLQOnF4UQcJ0BzaOGwGZmy9e554UmtBLqnbY-sgUFEKFXbtxdBCBMUSYluSFYl1K4cxatPNvQL0KGYAuT0e0l3h51d4j09qmP6QM0gHOSQLswf-sTM5PISJml7SBffVi265NW2pXKvY_ZzkT0GBkau1bJh119B6jpf5sK-us");'></div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1200px] mx-auto p-4 md:p-6 lg:p-8">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-sm text-text-secondary mb-1">
+<span class="cursor-pointer hover:text-white">Products</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>Create New</span>
+</div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Create New Product</h1>
+<p class="text-slate-500 dark:text-text-secondary">Add a new item to your inventory, set pricing, and organize categories.</p>
+</div>
+<div class="flex gap-3 self-start sm:self-center">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-transparent border border-slate-200 dark:border-border-dark hover:bg-slate-100 dark:hover:bg-card-dark text-slate-900 dark:text-white text-sm font-bold transition-colors">
+                    Discard
+                </button>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-card-dark hover:bg-border-dark text-white text-sm font-bold border border-border-dark transition-colors">
+                    Save Draft
+                </button>
+<button class="flex items-center justify-center rounded-lg h-10 px-6 bg-primary hover:bg-primary/90 text-white text-sm font-bold shadow-lg shadow-primary/20 transition-all">
+                    Publish Product
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">General Information</h3>
+<div class="flex flex-col gap-5">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Product Name</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-text-secondary focus:ring-primary focus:border-primary h-11 px-4" placeholder="e.g., Luxury Red Rose Bouquet" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Description</span>
+<div class="flex flex-col rounded-lg border border-slate-200 dark:border-border-dark overflow-hidden bg-slate-50 dark:bg-input-bg-dark">
+<div class="flex items-center gap-1 p-2 border-b border-slate-200 dark:border-border-dark bg-slate-100 dark:bg-[#161d21]">
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-border-dark text-slate-500 dark:text-text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-border-dark text-slate-500 dark:text-text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-border-dark text-slate-500 dark:text-text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">format_underlined</span></button>
+<div class="w-px h-5 bg-slate-300 dark:bg-border-dark mx-1"></div>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-border-dark text-slate-500 dark:text-text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-border-dark text-slate-500 dark:text-text-secondary transition-colors"><span class="material-symbols-outlined text-[20px]">image</span></button>
+</div>
+<textarea class="w-full border-0 bg-transparent p-4 min-h-[160px] text-slate-900 dark:text-white focus:ring-0 placeholder-slate-400 dark:placeholder-text-secondary resize-y" placeholder="Describe your product, materials, and care instructions..."></textarea>
+</div>
+</label>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Media</h3>
+<p class="text-sm text-slate-500 dark:text-text-secondary">Upload product images (JPG, PNG, GIF) or videos.</p>
+</div>
+<button class="flex items-center gap-1 text-primary text-sm font-bold hover:text-primary/80 transition-colors bg-primary/10 px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[18px]">link</span>
+<span>Add from URL</span>
+</button>
+</div>
+<div class="relative group border-2 border-dashed border-slate-300 dark:border-border-dark rounded-xl p-10 flex flex-col items-center justify-center text-center hover:border-primary hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all cursor-pointer bg-slate-50/30 dark:bg-transparent">
+<input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" multiple="" type="file"/>
+<div class="bg-white dark:bg-card-dark shadow-sm border border-slate-200 dark:border-border-dark p-4 rounded-full mb-4 group-hover:scale-110 group-hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary text-4xl">cloud_upload</span>
+</div>
+<p class="text-slate-900 dark:text-white font-bold text-lg mb-1 group-hover:text-primary transition-colors">Drop files here or click to upload</p>
+<p class="text-sm text-slate-500 dark:text-text-secondary max-w-sm mx-auto">Upload multiple files at once. Supports advanced editing.</p>
+</div>
+<div class="mt-6">
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-sm font-bold text-slate-700 dark:text-slate-300">Uploaded Files (3)</h4>
+<button class="text-xs text-red-500 font-medium hover:underline">Delete All</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+<div class="relative group aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-border-dark bg-slate-100 dark:bg-input-bg-dark">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Red Rose Bouquet Preview" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAe5ISTZCSHWlZ3YsFOqjli12yi4fKWhqws1dL2t5Jo3R094_20opePsKUY5ZOON6TEwXlq6hqlZX5LXBbPUM_J4IHLiZkqVaychzySCMJ1W6wPIO4rOBWn_Vh6uSIQdG9ua_gBIBPMc1qw8RcD-tCjmANyCR5y_v5VYGKfVocPeeVTYpxrQbbdeDy2wfrtIuOlUlHqAHyyBRwakS5vrQbqiR3TvQnZEnnsPLytww_MimuKAy7QBbbDI-W68aqgZMDUAXhsnYDdRSU");'></div>
+<div class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm z-20">COVER</div>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-2 z-10">
+<div class="flex items-center justify-between gap-1">
+<div class="flex items-center bg-white/20 backdrop-blur-md rounded-md overflow-hidden border border-white/10">
+<button class="p-1.5 text-white hover:bg-white/30 transition-colors" title="Crop">
+<span class="material-symbols-outlined text-[18px]">crop</span>
+</button>
+<div class="w-px h-4 bg-white/20"></div>
+<button class="p-1.5 text-white hover:bg-white/30 transition-colors" title="Rotate">
+<span class="material-symbols-outlined text-[18px]">rotate_right</span>
+</button>
+<div class="w-px h-4 bg-white/20"></div>
+<button class="p-1.5 text-white hover:bg-white/30 transition-colors" title="Flip Horizontal">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+</button>
+</div>
+<button class="p-1.5 rounded-md bg-red-500/80 text-white hover:bg-red-600 transition-colors shadow-sm" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative group aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-border-dark bg-slate-100 dark:bg-input-bg-dark">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Wedding Dowry Box Preview" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxe3m-wjLmmdfePD4xKUxkaMV9pxOj21Xg8dLmu0mwI5ABAw-ZGuE2R889DdlWGPx4aFUZrsxL4b4jkcRfNcs5ll-gANF2GwA_o3aWhd7FSr5iNUeWWYcDTpiTIZGVr7YiO67b-jo6zQDkGszGaII6H_35jijQ_CiwB8OiUIGWu8cCDxjSLT1xfT7EMnY6baPt0vaZvMVBYdjeTAZnRioy5MFDceRQ5Oh8em1poBVYASdC5iAfup0PLkhSUg1ZxtN6DbhDKyOiDhw");'></div>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-2 z-10">
+<div class="flex items-center justify-between gap-1">
+<div class="flex items-center bg-white/20 backdrop-blur-md rounded-md overflow-hidden border border-white/10">
+<button class="p-1.5 text-white hover:bg-white/30 transition-colors" title="Crop">
+<span class="material-symbols-outlined text-[18px]">crop</span>
+</button>
+<div class="w-px h-4 bg-white/20"></div>
+<button class="p-1.5 text-white hover:bg-white/30 transition-colors" title="Rotate">
+<span class="material-symbols-outlined text-[18px]">rotate_right</span>
+</button>
+<div class="w-px h-4 bg-white/20"></div>
+<button class="p-1.5 text-white hover:bg-white/30 transition-colors" title="Flip Horizontal">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+</button>
+</div>
+<button class="p-1.5 rounded-md bg-red-500/80 text-white hover:bg-red-600 transition-colors shadow-sm" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-input-bg-dark flex flex-col items-center justify-center gap-3">
+<div class="w-10 h-10 border-4 border-slate-200 dark:border-slate-700 border-t-primary rounded-full animate-spin"></div>
+<div class="text-center">
+<p class="text-xs font-bold text-slate-700 dark:text-white">Uploading...</p>
+<p class="text-[10px] text-slate-400">rose_variant_03.jpg</p>
+</div>
+<button class="absolute top-2 right-2 text-slate-400 hover:text-red-500">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="relative aspect-square rounded-lg border-2 border-dashed border-slate-300 dark:border-border-dark bg-transparent flex flex-col items-center justify-center hover:border-primary hover:bg-primary/5 dark:hover:bg-primary/5 cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-3xl mb-1">add</span>
+<span class="text-xs font-medium text-slate-500 group-hover:text-primary">Add More</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Pricing</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Base Price</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-text-secondary">$</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 pl-8 pr-4" placeholder="0.00" type="number"/>
+</div>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Compare at Price</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-text-secondary">$</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 pl-8 pr-4" placeholder="0.00" type="number"/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<input checked="" class="rounded border-slate-300 bg-slate-50 dark:bg-input-bg-dark dark:border-border-dark text-primary focus:ring-primary h-4 w-4" id="tax" type="checkbox"/>
+<label class="text-sm text-slate-700 dark:text-slate-300" for="tax">Charge tax on this product</label>
+</div>
+<div class="border-t border-slate-200 dark:border-border-dark pt-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<label class="flex flex-col gap-2">
+<div class="flex items-center gap-1">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Cost per item</span>
+<span class="material-symbols-outlined text-[16px] text-text-secondary cursor-help" title="Customers won't see this">help</span>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-text-secondary">$</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 pl-8 pr-4" placeholder="0.00" type="number"/>
+</div>
+</label>
+<div class="flex flex-col justify-end pb-3">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-text-secondary">Margin: <span class="text-slate-900 dark:text-white font-medium">-</span></span>
+<span class="text-slate-500 dark:text-text-secondary">Profit: <span class="text-slate-900 dark:text-white font-medium">-</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Inventory</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-5">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">SKU (Stock Keeping Unit)</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" placeholder="" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Barcode (ISBN, UPC, GTIN, etc.)</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" placeholder="" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Quantity</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" placeholder="0" type="number"/>
+</label>
+</div>
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-slate-300 bg-slate-50 dark:bg-input-bg-dark dark:border-border-dark text-primary focus:ring-primary h-4 w-4" id="track-quantity" type="checkbox"/>
+<label class="text-sm text-slate-700 dark:text-slate-300" for="track-quantity">Track quantity</label>
+</div>
+<div class="flex items-center gap-2 mt-3">
+<input class="rounded border-slate-300 bg-slate-50 dark:bg-input-bg-dark dark:border-border-dark text-primary focus:ring-primary h-4 w-4" id="continue-selling" type="checkbox"/>
+<label class="text-sm text-slate-700 dark:text-slate-300" for="continue-selling">Continue selling when out of stock</label>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Variants</h3>
+<p class="text-sm text-slate-500 dark:text-text-secondary mt-1">Add options like size, color, or material.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer checked:right-0 checked:border-primary border-slate-300 dark:border-slate-600" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-200 dark:bg-input-bg-dark cursor-pointer checked:bg-primary" for="toggle"></label>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-200 dark:border-border-dark">
+<div class="mb-4">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-200 mb-2 block">Option Name</label>
+<div class="flex gap-3">
+<select class="form-select rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white h-11 px-4 w-1/3">
+<option>Size</option>
+<option selected="">Color</option>
+<option>Material</option>
+<option>Style</option>
+</select>
+<input class="form-input flex-1 rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white h-11 px-4" placeholder="Separate options with a comma (e.g., Red, Blue, White)" type="text"/>
+</div>
+</div>
+<div class="mb-2">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-200 mb-2 block">Option Name</label>
+<div class="flex gap-3">
+<select class="form-select rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white h-11 px-4 w-1/3">
+<option selected="">Size</option>
+<option>Color</option>
+<option>Material</option>
+<option>Style</option>
+</select>
+<input class="form-input flex-1 rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white h-11 px-4" placeholder="e.g., Small, Medium, Large" type="text"/>
+</div>
+</div>
+<button class="mt-2 text-primary text-sm font-bold flex items-center gap-1 hover:text-primary/80">
+<span class="material-symbols-outlined text-[18px]">add</span> Add another option
+                        </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Product Status</h3>
+<select class="form-select w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4 mb-3">
+<option value="active">Active</option>
+<option value="draft">Draft</option>
+<option value="archived">Archived</option>
+</select>
+<p class="text-xs text-slate-500 dark:text-text-secondary">This product will be hidden from all sales channels.</p>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Organization</h3>
+<div class="flex flex-col gap-5">
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Product Category</span>
+<div class="relative">
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" list="categories" placeholder="Search categories..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<datalist id="categories">
+<option value="Bouquets">
+</option><option value="Wedding Dowries">
+</option><option value="Accessories">
+</option><option value="Flower Arrangements">
+</option><option value="Gifts">
+</option></datalist>
+</div>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Product Type</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" placeholder="e.g., Fresh Flowers" type="text"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Vendor</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" placeholder="e.g., Local Florist" type="text"/>
+</label>
+<div class="border-t border-slate-200 dark:border-border-dark my-1"></div>
+<label class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-200">Tags</span>
+<input class="form-input w-full rounded-lg bg-slate-50 dark:bg-input-bg-dark border-slate-200 dark:border-border-dark text-slate-900 dark:text-white focus:ring-primary focus:border-primary h-11 px-4" placeholder="e.g., Summer, Sale, Wedding" type="text"/>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-background-dark px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 ring-1 ring-inset ring-slate-500/10">
+                                    Romantic
+                                    <button class="ml-1 text-slate-400 hover:text-slate-600 dark:hover:text-white"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-background-dark px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 ring-1 ring-inset ring-slate-500/10">
+                                    Premium
+                                    <button class="ml-1 text-slate-400 hover:text-slate-600 dark:hover:text-white"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+</div>
+</label>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Online Store</h3>
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm text-slate-500 dark:text-text-secondary">Theme Template</span>
+<select class="form-select text-xs py-1 px-2 rounded border-none bg-transparent text-primary font-medium focus:ring-0">
+<option>Default Product</option>
+<option>Featured Product</option>
+</select>
+</div>
+<p class="text-xs text-slate-500 dark:text-text-secondary">Assign a template from your current theme to define how the product looks.</p>
+</div>
+</div>
+</div>
+</main>
+<style>.toggle-checkbox:checked {
+            right: 0;
+            border-color: #13a4ec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13a4ec;
+        }
+    </style>
+</body></html>

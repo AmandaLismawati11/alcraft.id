@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>View Product Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better look in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283339;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4b54;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<div class="w-64 flex-none border-r border-[#283339] bg-[#111618] hidden md:flex flex-col">
+<div class="flex flex-col h-full justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex gap-3 items-center pb-4 border-b border-[#283339]">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCW5jMuNQBa8tskFg0hyAGG56G2sz0p7UKVZeDGuI63kiIfrg3ewRZt2XI5EZ3_v9szeq3BK4kTTfq5iby6nC5Kn34po0ZYRMU8KJ1ng1fSCMlqS10ZBbQb9CwR5hzWNzI073CMzVFPBP7YzZrwOeBRd9GZP1Q_4zi1qPlh9CNfsLuFabiPxxlAcyEF4tHepoZ1_95SnmfpqxN6gQmWh0taIXZhya57tScVjD0N7NNQYh6LPp-oex2SrO88hu9lKoTOGuFdsN6VYcM");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Admin Panel</h1>
+<p class="text-[#9db0b9] text-xs font-normal leading-normal">Administrator</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary cursor-pointer">
+<span class="material-symbols-outlined fill-1">shopping_bag</span>
+<p class="text-sm font-medium leading-normal">Products</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+<p class="text-sm font-medium leading-normal">Orders</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Customers</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9db0b9] hover:bg-[#283339] hover:text-white rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-[#9db0b9] hover:text-white cursor-pointer transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Breadcrumbs -->
+<div class="w-full px-6 py-4 bg-[#111618]/50 backdrop-blur-sm border-b border-[#283339] sticky top-0 z-10">
+<div class="flex flex-wrap items-center gap-2 text-sm">
+<a class="text-[#9db0b9] hover:text-primary transition-colors font-medium" href="#">Products</a>
+<span class="text-[#51616b] font-medium">/</span>
+<a class="text-[#9db0b9] hover:text-primary transition-colors font-medium" href="#">Wedding Bouquet</a>
+<span class="text-[#51616b] font-medium">/</span>
+<span class="text-white font-medium">Details</span>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 lg:p-10 pb-20">
+<div class="max-w-6xl mx-auto flex flex-col gap-8">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<h1 class="text-white text-3xl md:text-4xl font-black leading-tight tracking-tight">Deluxe Rose Bouquet</h1>
+<span class="bg-green-500/20 text-green-400 border border-green-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Published</span>
+</div>
+<p class="text-[#9db0b9] text-base font-normal">Summer Edition • SKU: BOUQ-SUM-001</p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+<span>Edit Product</span>
+</button>
+</div>
+<!-- Top Grid: Gallery & Info -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Image Gallery (Left Column) -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="aspect-[4/3] w-full bg-[#1e293b] rounded-xl overflow-hidden border border-[#283339] relative group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Main product image of a deluxe red rose bouquet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCaTpyd-kRrtuIGPqvtwEE7VhoGrAt5qMz53C6hoH1YO7vfbBqdl0yMT4kocvyHzLffHNVB0NVdVih6qWcCyO0zOBvQHftyoCCXSL40WapanuUz6qS7ZnJ1_rqDzOUdmyRLsoTCOzy5_D4NRl-VomLBChDlrdEmMf4R6rZqH-7giNorhaPtmsaT8GN7vJE39e3-e3jih8Sy5xaZkQQU_5IFmWFYqna8Ncq0EEBnhJprEjnKfKFrLTy2WA7ZMPdccvl3sM6PxxE1-To");'></div>
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-medium text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">photo_library</span>
+<span>5 Photos</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<div class="aspect-square rounded-lg bg-[#1e293b] border-2 border-primary overflow-hidden cursor-pointer">
+<div class="w-full h-full bg-cover bg-center" data-alt="Thumbnail of rose bouquet side view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzMClNWbg8c1C52M-N6j5xdzDbrvPTyH1lAUHP9U1Da81CYOojKPG3FwNN1ssm2FyjAkzhvTom26NphzPejRw4LD8yHJ76tkpOwya9_KDpJnAICIhYx0tjZwrd7L88l4M1sGYGDbfXymlmQ5spevoAa6FbH5A40v4VKtQiegWhhEskHSuEbPOqs1YTXRSQqJeG6FYPjJp0eod-JsMUp_qL-XCx6agf5F7_1hw4QzvQaijvipScgx2Vg0_DExnSiq_mzM9DBla-RcY");'></div>
+</div>
+<div class="aspect-square rounded-lg bg-[#1e293b] border border-[#283339] hover:border-[#9db0b9] overflow-hidden cursor-pointer transition-colors opacity-70 hover:opacity-100">
+<div class="w-full h-full bg-cover bg-center" data-alt="Thumbnail of rose details" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAvh5z0uO7ZxZvNDS52gwMfGPcMpbXzPjDRMvdTf5WswPSVFBW9vgIGvgwRUsXMk21eVlpl0vmmSAPnlAomCmIZFJVHNOblrG7NguK8X7oqmQ8wkRQ6PxGxNqzAOLXwcBLqyfJZ15XdQdJjskq2bxXykFDvF3CmPn8TxTjBk-HQI15DTqevw6s0jJNbtjibRdXPHRSXJokWwYjwJAvdlRiVI9tMeUBAZ6afxQCNpPeuS0viHOjjtjsW5FcD78o6fdL-hQNKmV_iCA0");'></div>
+</div>
+<div class="aspect-square rounded-lg bg-[#1e293b] border border-[#283339] hover:border-[#9db0b9] overflow-hidden cursor-pointer transition-colors opacity-70 hover:opacity-100">
+<div class="w-full h-full bg-cover bg-center" data-alt="Thumbnail of bouquet wrapping" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDd8ZciSnocPXvmt246yvW-1UNr7730nYyK8_cwwxG9EMksIxU4t0wUwZgvpO6wzdBvZadJ9e70YXcfrch7TwqV_LoceQpORngB21Vb-dZbSw3DB2ETHgsd4lg6X5dwCnQ5YECLOWcr7rZPhDM79qkSIhJVl93zImunx6mJfc5Ijtb7gR42wA2G8WxDBnYl0SGkLBsKxeFsT0HCNGBIAQ5_eYPH5dVhHrnvbgUVnd8qn8y2YV8zKSXcXqb3qAYP-Q0noMrl_kM19ww");'></div>
+</div>
+<div class="aspect-square rounded-lg bg-[#1e293b] border border-[#283339] hover:border-[#9db0b9] overflow-hidden cursor-pointer transition-colors opacity-70 hover:opacity-100 flex items-center justify-center relative">
+<div class="absolute inset-0 bg-cover bg-center opacity-40" data-alt="More images placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCoaN7paExFnQ_zIFQE-q5H15VuWtkqXSeiz80TH15wPa55bxs1V7G79L6zq-wIBvIvSsFSjHNH2ow8YG0Z_VyrOXX05zQeGA6EMCIR0jQUydONbplUlEmGftM0xkB7CODgzHAoR3NOGAYILaWq-Phw8ksWdESqJdQwRhLuRqo4xOtCYAKGR_BHZ894Jm9bBqWtRhbsR2MAIrTDEkYAM2rJ-uQ_q7EQc4FRFkEvAoU8J8FyZcpOE6555EfpovQo7RISw-aQw4_uhpU");'></div>
+<span class="relative z-10 font-bold text-white text-sm">+2</span>
+</div>
+</div>
+</div>
+<!-- Product Info (Right Column) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Key Stats -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-[#1e293b] border border-[#283339] p-4 rounded-xl flex flex-col gap-1">
+<p class="text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">Total Stock</p>
+<div class="flex items-end gap-2">
+<span class="text-white text-2xl font-bold">150</span>
+<span class="text-[#9db0b9] text-sm mb-1">units</span>
+</div>
+</div>
+<div class="bg-[#1e293b] border border-[#283339] p-4 rounded-xl flex flex-col gap-1">
+<p class="text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">Total Sold</p>
+<div class="flex items-end gap-2">
+<span class="text-white text-2xl font-bold">1,240</span>
+<span class="text-green-500 text-sm mb-1 font-medium flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span> 12%
+                                        </span>
+</div>
+</div>
+<div class="bg-[#1e293b] border border-[#283339] p-4 rounded-xl flex flex-col gap-1">
+<p class="text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">Rating</p>
+<div class="flex items-end gap-2">
+<span class="text-white text-2xl font-bold">4.8</span>
+<div class="flex text-yellow-400 mb-1.5 text-[14px]">
+<span class="material-symbols-outlined fill-1" style="font-size: 16px;">star</span>
+<span class="material-symbols-outlined fill-1" style="font-size: 16px;">star</span>
+<span class="material-symbols-outlined fill-1" style="font-size: 16px;">star</span>
+<span class="material-symbols-outlined fill-1" style="font-size: 16px;">star</span>
+<span class="material-symbols-outlined fill-1" style="font-size: 16px;">star_half</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Details Card -->
+<div class="bg-[#1e293b] border border-[#283339] rounded-xl p-6 flex-1 flex flex-col gap-6">
+<div>
+<h3 class="text-white text-lg font-bold mb-3">Description</h3>
+<p class="text-[#9db0b9] text-sm leading-relaxed">
+                                        A hand-tied arrangement of 24 long-stemmed red roses, perfect for expressing deep love and admiration. Each rose is carefully selected for its vibrant color and velvet texture. Wrapped in premium eco-friendly paper with a silk ribbon finish.
+                                    </p>
+</div>
+<div class="h-px bg-[#283339] w-full"></div>
+<div class="grid grid-cols-2 gap-y-6 gap-x-4">
+<div>
+<p class="text-[#5c6f7a] text-xs font-bold uppercase mb-1">Base Price</p>
+<p class="text-white text-xl font-medium">$120.00</p>
+</div>
+<div>
+<p class="text-[#5c6f7a] text-xs font-bold uppercase mb-1">Category</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-[#283339] text-[#9db0b9] text-xs rounded font-medium">Flowers</span>
+<span class="px-2 py-1 bg-[#283339] text-[#9db0b9] text-xs rounded font-medium">Wedding</span>
+<span class="px-2 py-1 bg-[#283339] text-[#9db0b9] text-xs rounded font-medium">Bouquets</span>
+</div>
+</div>
+<div>
+<p class="text-[#5c6f7a] text-xs font-bold uppercase mb-1">Tags</p>
+<p class="text-[#9db0b9] text-sm">#romantic, #redroses, #anniversary, #summer</p>
+</div>
+<div>
+<p class="text-[#5c6f7a] text-xs font-bold uppercase mb-1">Visibility</p>
+<p class="text-[#9db0b9] text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">public</span> Public Storefront
+                                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Variants Section -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-white text-xl font-bold">Product Variants</h2>
+<button class="text-primary text-sm font-semibold hover:text-primary/80 transition-colors">Manage Inventory</button>
+</div>
+<div class="bg-[#1e293b] border border-[#283339] rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#283339] bg-[#1a2329]">
+<th class="py-4 px-6 text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">Variant</th>
+<th class="py-4 px-6 text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">SKU</th>
+<th class="py-4 px-6 text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">Price</th>
+<th class="py-4 px-6 text-[#9db0b9] text-xs font-semibold uppercase tracking-wider">Stock Level</th>
+<th class="py-4 px-6 text-[#9db0b9] text-xs font-semibold uppercase tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-[#283339] hover:bg-[#253038] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#283339] bg-cover bg-center" data-alt="Small thumbnail of red large variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuUE8hhXRtMN_6kRsPiMKPtpu9GSloa4GwbfCqHppf_1NwOTuxu1PFKFT1eZPB92U8ktdoTuPf9IXGmz75Va1ZPMiV-bYQBG0t_Yo1rRXNOnqKWdosI0BucVVz-D-WFKExci0jwIbtrXRrDxWOH6ha5hvWhmGSLZCGc1g2nwYpNow6DYIB3Ojo_kXJt5fG8yRpTfDC47WPuHFmPF2Fr-ffoqquTAgZBG9j0x8lN8xYW0aee6n-pU_cdIr1wc3vnFxDTiUVW-dATbM");'></div>
+<div>
+<p class="text-white font-medium">Red / Large Wrap</p>
+<p class="text-[#5c6f7a] text-xs">Standard ribbon</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-[#9db0b9] font-mono">BOUQ-RED-LG</td>
+<td class="py-4 px-6 text-white font-medium">$135.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-white font-medium">45</span>
+<div class="w-16 h-1.5 bg-[#283339] rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[60%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-500 border border-green-500/20">
+                                                    Active
+                                                </span>
+</td>
+</tr>
+<tr class="border-b border-[#283339] hover:bg-[#253038] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#283339] bg-cover bg-center" data-alt="Small thumbnail of red medium variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYSIhppli0Pefe39qt3Oh5guWiW3zrZ6EdsLKMzSlC8yXu74yTZbSMaRl1hTTcylk1Wm1_ZQF_oh0o6wkL6zCKJ_GfRx9KPC96OmLwh57lZqKK6mSwszQeWxM6FcB5NSEpAcuRgEsO8Zl1l3FFxzigImdOcl2eIY6HSkBggiGU80F5fq0Rq334e48S0pb2yyv-9jZZs5trxRkr54iN7u6jrAZsI-wTZuuYIQrjyjZn38RkV4uREnJ0i0NaNAXYPCoR19ELf36g048");'></div>
+<div>
+<p class="text-white font-medium">Red / Medium Wrap</p>
+<p class="text-[#5c6f7a] text-xs">Standard ribbon</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-[#9db0b9] font-mono">BOUQ-RED-MD</td>
+<td class="py-4 px-6 text-white font-medium">$120.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-white font-medium">82</span>
+<div class="w-16 h-1.5 bg-[#283339] rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[80%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-500 border border-green-500/20">
+                                                    Active
+                                                </span>
+</td>
+</tr>
+<tr class="border-b border-[#283339] hover:bg-[#253038] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#283339] bg-cover bg-center grayscale opacity-60" data-alt="Small thumbnail of pink large variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACEuvMv7XJCJqDYKwU-iuZjZPF2oRY6iixV_20L8WceGD6syYIWBI6q6cbZSdrEke_7v0QVvizqZL0eJG87kwuA60vqwtZCgCtg8QxI8aX1yHqcHHypbasCHGVLIpMYv17Mtlw-pfpst42RpQjWBhMvAoMBQhBJVqxB570f5pfbw4E-RAnVWBVnKOFCxf3Rf7_jaeKVe2G0cInQbtGqakN17BJclnVTkFsB1PF1MCYHUiCL1_42RyKYgE4BrTyd3Rgds14A4dXmg8");'></div>
+<div>
+<p class="text-[#9db0b9] font-medium">Pink / Large Wrap</p>
+<p class="text-[#5c6f7a] text-xs">Silk ribbon</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-[#9db0b9] font-mono">BOUQ-PNK-LG</td>
+<td class="py-4 px-6 text-[#9db0b9] font-medium">$135.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-red-400 font-medium">0</span>
+<div class="w-16 h-1.5 bg-[#283339] rounded-full overflow-hidden">
+<div class="h-full bg-red-500/20 w-0 rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#283339] text-[#9db0b9] border border-[#3b4b54]">
+                                                    Out of Stock
+                                                </span>
+</td>
+</tr>
+<tr class="hover:bg-[#253038] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#283339] bg-cover bg-center" data-alt="Small thumbnail of white luxury variant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvoN9AiUcAYGh6XAZuZbPKeTOn2YjPob9ECYaDA422TpuaQvleATn60VtxnEB5RpMB3RTQFY1xs072VCuzVZQNndGaMtEaVGCAocf7_fIRqa2rSTUhV7cHsVJlkrf3SPtH737O2gSxxP54AycFiMo1mWOI-T3Ag6JrgXLa0dXyIvjusV_6vizLSVCJEjU3hvO-YfBPwqEiLwfLdky-adPlfsxSruQ1JE6GXuKz3gRtEHWKkOn2GnrrOLswqmFstenflPB8OAHrXnM");'></div>
+<div>
+<p class="text-white font-medium">White / Luxury Box</p>
+<p class="text-[#5c6f7a] text-xs">Gold trim box</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-[#9db0b9] font-mono">BOUQ-WHT-LX</td>
+<td class="py-4 px-6 text-white font-medium">$180.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-yellow-400 font-medium">5</span>
+<div class="w-16 h-1.5 bg-[#283339] rounded-full overflow-hidden">
+<div class="h-full bg-yellow-400 w-[10%] rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-500 border border-green-500/20">
+                                                    Active
+                                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Metadata Footer -->
+<div class="border-t border-[#283339] pt-6 mt-4">
+<div class="flex flex-wrap items-center justify-between gap-4 text-xs text-[#5c6f7a]">
+<div class="flex gap-6">
+<p>Created: <span class="text-[#9db0b9]">Oct 12, 2023 09:42 AM</span></p>
+<p>Last Updated: <span class="text-[#9db0b9]">2 days ago</span></p>
+</div>
+<div class="flex items-center gap-2">
+<span>Author:</span>
+<div class="flex items-center gap-2 bg-[#1e293b] px-2 py-1 rounded-full border border-[#283339]">
+<div class="size-4 rounded-full bg-cover bg-center" data-alt="Creator avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDprn9RevXBLcVs2OkO8DgOABwrIGpU618LGS9GNe6RxpVvBimAeUtNddUjzF4kPtsSzm6rxzEq0xqJt4FcPr7d26sRMvgG8dvtMN_XGAQ-UUDjZW1ewJ_JljaVc5TSBecpERBcKwSet83F__0hwwzyhbzYsfLz86fHklrATY1IXZ1FzbOAHi31dsCO3U8XhVEivMqJe7vNgYfsxf1ZowDlSc8ZtlZn7doLhDstpu-6KPEd7eeDPl8DuHt_dole36R8YZBq12hnSoI");'></div>
+<span class="text-[#9db0b9] font-medium">AdminUser</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

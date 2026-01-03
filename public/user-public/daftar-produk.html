@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Halaman Daftar Produk</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#2b8cee",
+                            "background-light": "#f6f7f8",
+                            "background-dark": "#101922",
+                        },
+                        fontFamily: {
+                            display: ["Manrope", "sans-serif"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.5rem",
+                            lg: "1rem",
+                            xl: "1.5rem",
+                            full: "9999px",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            .range-slider {
+                -webkit-appearance: none;
+                width: 100%;
+                height: 4px;
+                background: #e5e7eb;
+                border-radius: 5px;
+                outline: none;
+            }
+            .range-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #2b8cee;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200"
+    >
+        <!-- Navbar -->
+        <header
+            class="sticky top-0 z-50 bg-white dark:bg-[#1a2632] border-b border-slate-200 dark:border-slate-800 shadow-sm"
+        >
+            <div class="max-w-[1440px] mx-auto px-4 lg:px-8 py-3">
+                <div class="flex items-center justify-between gap-8">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="size-8 bg-primary rounded-lg flex items-center justify-center text-white"
+                        >
+                            <span class="material-symbols-outlined"
+                                >shopping_bag</span
+                            >
+                        </div>
+                        <h2
+                            class="text-xl font-bold tracking-tight text-slate-900 dark:text-white hidden md:block"
+                        >
+                            ShopMaster
+                        </h2>
+                    </div>
+                    <!-- Search -->
+                    <div class="hidden md:flex flex-1 max-w-2xl">
+                        <div class="relative w-full group">
+                            <div
+                                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >search</span
+                                >
+                            </div>
+                            <input
+                                class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all"
+                                placeholder="Search products, brands, and more..."
+                                type="text"
+                            />
+                        </div>
+                    </div>
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        >
+                            <span class="material-symbols-outlined"
+                                >search</span
+                            >
+                        </button>
+                        <a
+                            class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 relative group"
+                            href="#"
+                        >
+                            <span class="material-symbols-outlined"
+                                >shopping_cart</span
+                            >
+                            <span
+                                class="absolute top-1.5 right-1.5 size-2 bg-red-500 rounded-full"
+                            ></span>
+                        </a>
+                        <a
+                            class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hidden sm:block"
+                            href="#"
+                        >
+                            <span class="material-symbols-outlined"
+                                >favorite</span
+                            >
+                        </a>
+                        <button
+                            class="flex items-center gap-2 pl-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                        >
+                            <div
+                                class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
+                            >
+                                <img
+                                    alt="User avatar profile picture"
+                                    class="w-full h-full object-cover"
+                                    data-alt="User avatar profile picture"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj80fGIM_umJBtcWoxurBmeOBVusSc1py9gQo8xdtPrX2VXOEpVSAMulWt7pfCxa16wDM2TSa08okSdqmicS1sNKgXtSNeMXcYxNt9lZl2e6endOo_BwOm1YqS0oNTpvWaKrMkNueJDqvl7VN464l-FPxdaMF7rNVya_HT4Iwu8WCQlBSMQPG4wib7zNnSG3VFxocmgkcRB8aniOClQIoVseRp5iXzTy4RM2HnZ_MqfOjJunkCzI7DYplj8NFRu7T9E27kNC7Biw"
+                                />
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <!-- Secondary Nav -->
+                <nav
+                    class="hidden md:flex items-center gap-8 mt-4 pt-1 pb-1 text-sm font-medium text-slate-600 dark:text-slate-400"
+                >
+                    <a class="hover:text-primary transition-colors" href="#"
+                        >All Categories</a
+                    >
+                    <a class="text-primary font-bold" href="#">Electronics</a>
+                    <a class="hover:text-primary transition-colors" href="#"
+                        >Fashion</a
+                    >
+                    <a class="hover:text-primary transition-colors" href="#"
+                        >Home &amp; Living</a
+                    >
+                    <a class="hover:text-primary transition-colors" href="#"
+                        >Beauty</a
+                    >
+                    <a
+                        class="ml-auto flex items-center gap-1 text-primary"
+                        href="#"
+                    >
+                        <span class="material-symbols-outlined text-[18px]"
+                            >local_offer</span
+                        >
+                        Special Deals
+                    </a>
+                </nav>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="flex-grow w-full max-w-[1440px] mx-auto px-4 lg:px-8 py-8">
+            <!-- Breadcrumbs & Heading -->
+            <div class="mb-8">
+                <nav
+                    aria-label="Breadcrumb"
+                    class="flex text-sm text-slate-500 dark:text-slate-400 mb-4"
+                >
+                    <ol class="flex items-center space-x-2">
+                        <li><a class="hover:text-primary" href="#">Home</a></li>
+                        <li>
+                            <span class="material-symbols-outlined text-[16px]"
+                                >chevron_right</span
+                            >
+                        </li>
+                        <li>
+                            <a class="hover:text-primary" href="#"
+                                >Electronics</a
+                            >
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined text-[16px]"
+                                >chevron_right</span
+                            >
+                        </li>
+                        <li
+                            aria-current="page"
+                            class="text-slate-900 dark:text-white font-medium"
+                        >
+                            Audio
+                        </li>
+                    </ol>
+                </nav>
+                <div
+                    class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+                >
+                    <div>
+                        <h1
+                            class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2"
+                        >
+                            Premium Audio Gear
+                        </h1>
+                        <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+                            Experience high-fidelity sound with our curated
+                            selection of headphones, speakers, and audio
+                            accessories.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="w-full lg:w-64 flex-shrink-0 space-y-8">
+                    <!-- Mobile Filter Toggle -->
+                    <button
+                        class="lg:hidden w-full flex items-center justify-between px-4 py-3 bg-white dark:bg-[#1a2632] border border-slate-200 dark:border-slate-800 rounded-xl font-bold text-slate-900 dark:text-white"
+                    >
+                        <span class="flex items-center gap-2"
+                            ><span class="material-symbols-outlined"
+                                >filter_list</span
+                            >
+                            Filters</span
+                        >
+                        <span class="material-symbols-outlined"
+                            >expand_more</span
+                        >
+                    </button>
+                    <!-- Filter Groups (Visible on Desktop) -->
+                    <div class="hidden lg:block space-y-8">
+                        <!-- Categories -->
+                        <div>
+                            <h3
+                                class="font-bold text-slate-900 dark:text-white mb-4"
+                            >
+                                Categories
+                            </h3>
+                            <ul
+                                class="space-y-3 text-sm text-slate-600 dark:text-slate-400"
+                            >
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer group"
+                                    >
+                                        <input
+                                            checked=""
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        <span
+                                            class="group-hover:text-primary transition-colors"
+                                            >Headphones</span
+                                        >
+                                        <span
+                                            class="ml-auto text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-slate-500"
+                                            >120</span
+                                        >
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer group"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        <span
+                                            class="group-hover:text-primary transition-colors"
+                                            >Earbuds</span
+                                        >
+                                        <span
+                                            class="ml-auto text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-slate-500"
+                                            >85</span
+                                        >
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer group"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        <span
+                                            class="group-hover:text-primary transition-colors"
+                                            >Speakers</span
+                                        >
+                                        <span
+                                            class="ml-auto text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-slate-500"
+                                            >42</span
+                                        >
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer group"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        <span
+                                            class="group-hover:text-primary transition-colors"
+                                            >Microphones</span
+                                        >
+                                        <span
+                                            class="ml-auto text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-slate-500"
+                                            >18</span
+                                        >
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Price Range -->
+                        <div>
+                            <h3
+                                class="font-bold text-slate-900 dark:text-white mb-4"
+                            >
+                                Price Range
+                            </h3>
+                            <div class="space-y-4">
+                                <input
+                                    class="range-slider w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer"
+                                    max="1000"
+                                    min="0"
+                                    type="range"
+                                />
+                                <div class="flex items-center gap-2">
+                                    <div class="relative flex-1">
+                                        <span
+                                            class="absolute left-3 top-2.5 text-slate-500 text-xs"
+                                            >$</span
+                                        >
+                                        <input
+                                            class="w-full pl-6 pr-2 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 focus:ring-primary focus:border-primary"
+                                            type="number"
+                                            value="50"
+                                        />
+                                    </div>
+                                    <span class="text-slate-400">-</span>
+                                    <div class="relative flex-1">
+                                        <span
+                                            class="absolute left-3 top-2.5 text-slate-500 text-xs"
+                                            >$</span
+                                        >
+                                        <input
+                                            class="w-full pl-6 pr-2 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 focus:ring-primary focus:border-primary"
+                                            type="number"
+                                            value="1200"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Brands -->
+                        <div>
+                            <h3
+                                class="font-bold text-slate-900 dark:text-white mb-4"
+                            >
+                                Brands
+                            </h3>
+                            <div class="relative mb-3">
+                                <span
+                                    class="absolute left-2.5 top-2 text-slate-400 material-symbols-outlined text-[18px]"
+                                    >search</span
+                                >
+                                <input
+                                    class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 focus:ring-primary focus:border-primary"
+                                    placeholder="Search brands"
+                                    type="text"
+                                />
+                            </div>
+                            <ul
+                                class="space-y-2 text-sm text-slate-600 dark:text-slate-400 max-h-48 overflow-y-auto pr-2 custom-scrollbar"
+                            >
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        Sony
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        Bose
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <input
+                                            checked=""
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        Sennheiser
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        JBL
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <input
+                                            class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            type="checkbox"
+                                        />
+                                        Audio-Technica
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Rating -->
+                        <div>
+                            <h3
+                                class="font-bold text-slate-900 dark:text-white mb-4"
+                            >
+                                Rating
+                            </h3>
+                            <ul class="space-y-2">
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer text-sm text-slate-600 dark:text-slate-400"
+                                    >
+                                        <input
+                                            class="border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            name="rating"
+                                            type="radio"
+                                        />
+                                        <div
+                                            class="flex items-center text-yellow-400"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                        </div>
+                                        <span class="text-xs ml-1"
+                                            >&amp; Up</span
+                                        >
+                                    </label>
+                                </li>
+                                <li>
+                                    <label
+                                        class="flex items-center gap-3 cursor-pointer text-sm text-slate-600 dark:text-slate-400"
+                                    >
+                                        <input
+                                            class="border-slate-300 text-primary focus:ring-primary h-4 w-4"
+                                            name="rating"
+                                            type="radio"
+                                        />
+                                        <div
+                                            class="flex items-center text-yellow-400"
+                                        >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px] fill-current"
+                                                >star</span
+                                            >
+                                            <span
+                                                class="material-symbols-outlined text-[18px]"
+                                                >star</span
+                                            >
+                                        </div>
+                                        <span class="text-xs ml-1"
+                                            >&amp; Up</span
+                                        >
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+                <!-- Product Grid Area -->
+                <div class="flex-1 min-w-0">
+                    <!-- Toolbar -->
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white dark:bg-[#1a2632] p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm"
+                    >
+                        <p
+                            class="text-slate-600 dark:text-slate-400 font-medium"
+                        >
+                            Showing
+                            <span
+                                class="text-slate-900 dark:text-white font-bold"
+                                >120</span
+                            >
+                            products
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <label
+                                    class="text-sm font-medium text-slate-600 dark:text-slate-400 hidden sm:block"
+                                    for="sort"
+                                    >Sort by:</label
+                                >
+                                <select
+                                    class="form-select pl-3 pr-10 py-1.5 text-sm border-slate-300 dark:border-slate-600 rounded-lg bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-white focus:ring-primary focus:border-primary cursor-pointer"
+                                    id="sort"
+                                >
+                                    <option>Most Popular</option>
+                                    <option>Newest Arrivals</option>
+                                    <option>Price: Low to High</option>
+                                    <option>Price: High to Low</option>
+                                </select>
+                            </div>
+                            <div
+                                class="flex bg-slate-100 dark:bg-slate-700 p-1 rounded-lg"
+                            >
+                                <button
+                                    class="p-1.5 rounded-md bg-white dark:bg-slate-600 shadow-sm text-primary"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >grid_view</span
+                                    >
+                                </button>
+                                <button
+                                    class="p-1.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
+                                >
+                                    <span
+                                        class="material-symbols-outlined text-[20px]"
+                                        >view_list</span
+                                    >
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Products Grid -->
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6"
+                    >
+                        <!-- Product Card 1 -->
+                        <div
+                            class="group bg-white dark:bg-[#1a2632] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+                        >
+                            <div class="absolute top-3 left-3 z-10 flex gap-2">
+                                <span
+                                    class="bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm"
+                                    >New</span
+                                >
+                            </div>
+                            <button
+                                class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white text-slate-500 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-sm backdrop-blur-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px] block"
+                                    >favorite</span
+                                >
+                            </button>
+                            <div
+                                class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden"
+                            >
+                                <img
+                                    alt="Silver wireless headphones on a clean background"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Silver wireless headphones on a clean background"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsx_SzruIxe5R1EAGTJxAGPSG5hnodICj-SHCSru6uwlju-4RosCrz4AZHavnc89OIxTRcRA7OXS-t7dyEYQAE5MmOXKwdPRWvF-1EmuhUOXdl6iNBCad3wWi0FMxVLxOxJSig-cL1E7M79ytSJxcwtiFSyol_MF4_5ElnRZjzHAG9UEJMsUep6d3WBUd_OGUeVVNOgFU2JGnpY9uDB6wtG_mnX5qXPgEeyC499a8zby4LagRck8oVS37pdq4c-Fx3CIjbixqJxQ"
+                                />
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-yellow-400 fill-current"
+                                        >star</span
+                                    >
+                                    <span
+                                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                                        >4.8</span
+                                    >
+                                    <span class="text-xs text-slate-400"
+                                        >(128 reviews)</span
+                                    >
+                                </div>
+                                <h3
+                                    class="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors"
+                                >
+                                    Sony WH-1000XM4
+                                </h3>
+                                <p
+                                    class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4"
+                                >
+                                    Industry leading noise canceling with Dual
+                                    Noise Sensor technology.
+                                </p>
+                                <div
+                                    class="mt-auto flex items-center justify-between"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-xs text-slate-400 line-through"
+                                            >Rp 4.500.000</span
+                                        >
+                                        <span
+                                            class="text-xl font-bold text-primary"
+                                            >Rp 3.999.000</span
+                                        >
+                                    </div>
+                                    <button
+                                        class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2.5 rounded-lg transition-colors"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px] block"
+                                            >add_shopping_cart</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Card 2 -->
+                        <div
+                            class="group bg-white dark:bg-[#1a2632] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+                        >
+                            <div class="absolute top-3 left-3 z-10 flex gap-2">
+                                <span
+                                    class="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm"
+                                    >-20%</span
+                                >
+                            </div>
+                            <button
+                                class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white text-slate-500 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-sm backdrop-blur-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px] block"
+                                    >favorite</span
+                                >
+                            </button>
+                            <div
+                                class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden"
+                            >
+                                <img
+                                    alt="White modern headphones product shot"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="White modern headphones product shot"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_MZ9IWuiLzMnaW6_uaca0P_CUN-ag4L5kXF__t0FOrb_GpfUFyNtOjUI17euRs5sJdngoA8YU405FXE3qr08n4SGOGrTYa2OSZ2alO-LWeyjdWxWwOgUHxyAuZFJviXhGCnS5fr2esGyIgy-Ik2FCBt58BAEYoTjp3NqyywiUzdLWyNFn4cpUAy3b7HRPmgDHs4fs_Mu76UnySu8CVC6iTOgB_o46Gc454LjpVe28F2DMSbpR-cNEoCK24E-dgaWhK4u2FCw-pg"
+                                />
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-yellow-400 fill-current"
+                                        >star</span
+                                    >
+                                    <span
+                                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                                        >4.5</span
+                                    >
+                                    <span class="text-xs text-slate-400"
+                                        >(85 reviews)</span
+                                    >
+                                </div>
+                                <h3
+                                    class="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors"
+                                >
+                                    JBL Tune 710BT
+                                </h3>
+                                <p
+                                    class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4"
+                                >
+                                    Wireless Over-Ear Headphones with Pure Bass
+                                    Sound.
+                                </p>
+                                <div
+                                    class="mt-auto flex items-center justify-between"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-xs text-slate-400 line-through"
+                                            >Rp 1.500.000</span
+                                        >
+                                        <span
+                                            class="text-xl font-bold text-primary"
+                                            >Rp 1.200.000</span
+                                        >
+                                    </div>
+                                    <button
+                                        class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2.5 rounded-lg transition-colors"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px] block"
+                                            >add_shopping_cart</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Card 3 -->
+                        <div
+                            class="group bg-white dark:bg-[#1a2632] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+                        >
+                            <button
+                                class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white text-slate-500 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-sm backdrop-blur-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px] block"
+                                    >favorite</span
+                                >
+                            </button>
+                            <div
+                                class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden"
+                            >
+                                <img
+                                    alt="High quality black headphones on dark background"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="High quality black headphones on dark background"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPxOSU4S2C6aNtRFKGp9aJODoLun6CgCo5xnwtavMlUJ8-H6quqEUcJIhOmlK9Mh0vP87bwbb_Hd1TNty4GWTUrUV_lqxS7u-rdQzut1ZaCwQWenfqB-A6XbeYZh83Jr-Kh3ur0f2vJFVMYxU9f5jOD80TFQcFL0tdDIKvIQBXOeW706gmA49Vl9PDkJIBwT61cC5GOJdE426HyLsHT9W6asiV5JCPd9RWO5H834dMeengJdE1SfqQrPtC-G1qPhxvistxRLgoqw"
+                                />
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-yellow-400 fill-current"
+                                        >star</span
+                                    >
+                                    <span
+                                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                                        >4.9</span
+                                    >
+                                    <span class="text-xs text-slate-400"
+                                        >(342 reviews)</span
+                                    >
+                                </div>
+                                <h3
+                                    class="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors"
+                                >
+                                    Bose QuietComfort 45
+                                </h3>
+                                <p
+                                    class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4"
+                                >
+                                    Iconic quiet, comfort, and sound. The
+                                    perfect balance.
+                                </p>
+                                <div
+                                    class="mt-auto flex items-center justify-between"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-xl font-bold text-primary"
+                                            >Rp 4.899.000</span
+                                        >
+                                    </div>
+                                    <button
+                                        class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2.5 rounded-lg transition-colors"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px] block"
+                                            >add_shopping_cart</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Card 4 -->
+                        <div
+                            class="group bg-white dark:bg-[#1a2632] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+                        >
+                            <button
+                                class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white text-slate-500 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-sm backdrop-blur-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px] block"
+                                    >favorite</span
+                                >
+                            </button>
+                            <div
+                                class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden"
+                            >
+                                <img
+                                    alt="Minimalist white headphones on wooden surface"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Minimalist white headphones on wooden surface"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy1DMohANDedDoboCgHMm81UZV95zvD9oXmBpyOLJptPL5vhy6nRWywU5E0pPd6FY6moD4iNS3axwdse9txC3WYKdApI-4XI5x2HhMBRSLv95JukBs8IrryB06zSXRAGmwlesniDpKtUOnqzxDfe-3sP5C77QskQ9lZiszXKR8XgJP1_f-JgeZIu6ZOnraFR19NkG3VzSbz4NQaYmAJquxrYHafuvdCEyFPndKgliwfldeHhA6JnlqtBMMmtxBghz39He894gzUQ"
+                                />
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-yellow-400 fill-current"
+                                        >star</span
+                                    >
+                                    <span
+                                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                                        >4.2</span
+                                    >
+                                    <span class="text-xs text-slate-400"
+                                        >(45 reviews)</span
+                                    >
+                                </div>
+                                <h3
+                                    class="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors"
+                                >
+                                    Beats Solo3 Wireless
+                                </h3>
+                                <p
+                                    class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4"
+                                >
+                                    High-performance wireless Bluetooth
+                                    headphones.
+                                </p>
+                                <div
+                                    class="mt-auto flex items-center justify-between"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-xs text-slate-400 line-through"
+                                            >Rp 2.500.000</span
+                                        >
+                                        <span
+                                            class="text-xl font-bold text-primary"
+                                            >Rp 2.199.000</span
+                                        >
+                                    </div>
+                                    <button
+                                        class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2.5 rounded-lg transition-colors"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px] block"
+                                            >add_shopping_cart</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Card 5 -->
+                        <div
+                            class="group bg-white dark:bg-[#1a2632] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+                        >
+                            <div class="absolute top-3 left-3 z-10 flex gap-2">
+                                <span
+                                    class="bg-indigo-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm"
+                                    >Best Seller</span
+                                >
+                            </div>
+                            <button
+                                class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white text-slate-500 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-sm backdrop-blur-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px] block"
+                                    >favorite</span
+                                >
+                            </button>
+                            <div
+                                class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden"
+                            >
+                                <img
+                                    alt="Black studio headphones isolated"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Black studio headphones isolated"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjBrF5-8E-lUPJex4Is0w__2PGgEYdDS29wQkbOIHqzeyJSiAahnRMGyft-bRFXNJZ9n7UiygBRrq6b2pF64zU-dnq0Octf_7HxTCOh3vTo7d8HjiKktLjaBHVSqdZ-PqIL1K00SyP4v_9uV20BuOyqpTjAEOYyUAvs1WZEx5hIZZpqkl2LCeREShfcho0frSr0_IW-PnyHn51D6yUh3gzt-eGUAXI8lWwyHE1LsAkGndeUzxORhphaDRkTr6ZB7xxMogDZIWy8Q"
+                                />
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-yellow-400 fill-current"
+                                        >star</span
+                                    >
+                                    <span
+                                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                                        >4.7</span
+                                    >
+                                    <span class="text-xs text-slate-400"
+                                        >(210 reviews)</span
+                                    >
+                                </div>
+                                <h3
+                                    class="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors"
+                                >
+                                    Audio-Technica ATH-M50x
+                                </h3>
+                                <p
+                                    class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4"
+                                >
+                                    Professional studio monitor headphones.
+                                </p>
+                                <div
+                                    class="mt-auto flex items-center justify-between"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-xl font-bold text-primary"
+                                            >Rp 2.490.000</span
+                                        >
+                                    </div>
+                                    <button
+                                        class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2.5 rounded-lg transition-colors"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px] block"
+                                            >add_shopping_cart</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product Card 6 -->
+                        <div
+                            class="group bg-white dark:bg-[#1a2632] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative flex flex-col"
+                        >
+                            <button
+                                class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 dark:bg-black/50 hover:bg-white text-slate-500 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100 shadow-sm backdrop-blur-sm"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[20px] block"
+                                    >favorite</span
+                                >
+                            </button>
+                            <div
+                                class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden"
+                            >
+                                <img
+                                    alt="Retro style headphones on bright background"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Retro style headphones on bright background"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs2quZwdeY4z_DfTU_rudIzaqxHM6c5x1K3Kxsyg6owiGVXqxhiOevhYL71vzzQXn9PeYrzxCYzl3oxAfoEaghNL6Z23mloZFmtI54Dor99Gve2zTpY5sr8hGbQJ69HlHba94S297ukFaN6BA-_PeMq4eyUrmNu68QORsFEhgwk_Rxw2K5W_ZRSEPeUUjqoOH3h9l34WdK7ILo8CgAZnVvUdBLZbK8VKwY7T68kbgKdrxzw1Y4U5Y380-oSX4v7lkTa7Pa-Ywu8g"
+                                />
+                            </div>
+                            <div class="p-4 flex flex-col flex-1">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-yellow-400 fill-current"
+                                        >star</span
+                                    >
+                                    <span
+                                        class="text-sm font-bold text-slate-700 dark:text-slate-300"
+                                        >4.6</span
+                                    >
+                                    <span class="text-xs text-slate-400"
+                                        >(56 reviews)</span
+                                    >
+                                </div>
+                                <h3
+                                    class="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors"
+                                >
+                                    Marshall Major IV
+                                </h3>
+                                <p
+                                    class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4"
+                                >
+                                    Iconic headphones with 80+ hours of wireless
+                                    playtime.
+                                </p>
+                                <div
+                                    class="mt-auto flex items-center justify-between"
+                                >
+                                    <div class="flex flex-col">
+                                        <span
+                                            class="text-xl font-bold text-primary"
+                                            >Rp 2.150.000</span
+                                        >
+                                    </div>
+                                    <button
+                                        class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2.5 rounded-lg transition-colors"
+                                    >
+                                        <span
+                                            class="material-symbols-outlined text-[20px] block"
+                                            >add_shopping_cart</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="mt-12 flex items-center justify-center gap-2">
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50"
+                        >
+                            <span class="material-symbols-outlined"
+                                >chevron_left</span
+                            >
+                        </button>
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-white font-bold shadow-md shadow-primary/20"
+                        >
+                            1
+                        </button>
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
+                        >
+                            2
+                        </button>
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
+                        >
+                            3
+                        </button>
+                        <span class="px-2 text-slate-400">...</span>
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
+                        >
+                            12
+                        </button>
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1a2632] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        >
+                            <span class="material-symbols-outlined"
+                                >chevron_right</span
+                            >
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer
+            class="bg-white dark:bg-[#1a2632] border-t border-slate-200 dark:border-slate-800 mt-12 py-12"
+        >
+            <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <div
+                                class="size-6 bg-primary rounded-lg flex items-center justify-center text-white text-xs"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[16px]"
+                                    >shopping_bag</span
+                                >
+                            </div>
+                            <h2
+                                class="text-lg font-bold text-slate-900 dark:text-white"
+                            >
+                                ShopMaster
+                            </h2>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">
+                            Your one-stop destination for premium electronics
+                            and lifestyle products.
+                        </p>
+                    </div>
+                    <div>
+                        <h3
+                            class="font-bold text-slate-900 dark:text-white mb-4"
+                        >
+                            Shop
+                        </h3>
+                        <ul
+                            class="space-y-2 text-sm text-slate-500 dark:text-slate-400"
+                        >
+                            <li>
+                                <a class="hover:text-primary" href="#"
+                                    >All Products</a
+                                >
+                            </li>
+                            <li>
+                                <a class="hover:text-primary" href="#"
+                                    >Featured</a
+                                >
+                            </li>
+                            <li>
+                                <a class="hover:text-primary" href="#"
+                                    >New Arrivals</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3
+                            class="font-bold text-slate-900 dark:text-white mb-4"
+                        >
+                            Support
+                        </h3>
+                        <ul
+                            class="space-y-2 text-sm text-slate-500 dark:text-slate-400"
+                        >
+                            <li>
+                                <a class="hover:text-primary" href="#"
+                                    >Help Center</a
+                                >
+                            </li>
+                            <li>
+                                <a class="hover:text-primary" href="#"
+                                    >Terms of Service</a
+                                >
+                            </li>
+                            <li>
+                                <a class="hover:text-primary" href="#"
+                                    >Privacy Policy</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3
+                            class="font-bold text-slate-900 dark:text-white mb-4"
+                        >
+                            Newsletter
+                        </h3>
+                        <div class="flex gap-2">
+                            <input
+                                class="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 focus:ring-primary focus:border-primary"
+                                placeholder="Enter your email"
+                                type="email"
+                            />
+                            <button
+                                class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-600 transition-colors"
+                            >
+                                Sub
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="text-center pt-8 border-t border-slate-100 dark:border-slate-800 text-slate-400 text-xs"
+                >
+                    © 2024 ShopMaster Inc. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Halaman Akun Pengguna</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d141b] dark:text-white font-display min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-white dark:bg-[#1a2632] border-b border-[#e7edf3] dark:border-gray-800 px-6 py-3 shadow-sm">
+<div class="max-w-[1280px] mx-auto flex items-center justify-between w-full">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-3 text-[#0d141b] dark:text-white hover:opacity-80 transition-opacity" href="#">
+<div class="size-8 bg-primary text-white rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">E-Shop</h2>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#0d141b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-[#0d141b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-[#0d141b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">About</a>
+<a class="text-[#0d141b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<div class="hidden md:flex items-center relative">
+<span class="material-symbols-outlined absolute left-3 text-[#4c739a]">search</span>
+<input class="bg-[#f0f4f8] dark:bg-gray-800 border-none rounded-xl py-2.5 pl-10 pr-4 text-sm w-64 focus:ring-2 focus:ring-primary dark:text-white placeholder:text-[#4c739a]" placeholder="Search products..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="relative flex items-center justify-center size-10 rounded-xl bg-[#f0f4f8] dark:bg-gray-800 hover:bg-[#e1e7ee] dark:hover:bg-gray-700 transition-colors text-[#0d141b] dark:text-white">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-gray-800"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-xl bg-[#f0f4f8] dark:bg-gray-800 hover:bg-[#e1e7ee] dark:hover:bg-gray-700 transition-colors text-[#0d141b] dark:text-white">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 cursor-pointer ring-2 ring-transparent hover:ring-primary transition-all" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0Lrp2i4zPAmP6DVW4G3J0EyoBy1F1JusqWRmzyhpDu0pGtJNPGBLPypXkwcAhkzTGX29SYFxGW1xBfDkaPWFHA78bTVMSyiV8xAqnzQeqYABhukpxOV2GDNd3pFSkyRms7pSHZ6yO62O-2IQzxtbVh3P0tYp-cMB3MWJJPxm-Av5g3uwl2ln6R531GgKopoVkQ4_jcHtwtTqofrJdOZ1nh_nl6cxfmZTy7zTcKBGo7otOEF1TM0sBcxA9bFSa5e8EuYNbIYsfmQ");'></div>
+</div>
+</div>
+</header>
+<div class="flex-1 max-w-[1280px] w-full mx-auto p-4 md:p-6 lg:p-8">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2 mb-8 text-sm">
+<a class="text-[#4c739a] hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-[#4c739a] material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-[#0d141b] dark:text-white font-medium">My Account</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="lg:col-span-3">
+<div class="bg-white dark:bg-[#1a2632] rounded-xl p-6 shadow-sm border border-[#e7edf3] dark:border-gray-800 sticky top-24">
+<div class="flex flex-col items-center mb-8 text-center">
+<div class="relative mb-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-24 border-4 border-[#f6f7f8] dark:border-gray-700" data-alt="Enlarged profile picture of user Alex Johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwzc1m-zubn4uGfy49fJPvHG-YIqWkMl3mqUR1s6J95F2WX6UfIUchne7eAgnSSae00v91Mod-FAILmEaOOJSp_deeul-Uju7o-2OL02FIAXDwIWH-mV3kmU_AeFLeK26xWkyYVtHOLsPnHdFhMey06Ry2ciMti0ShUE2A74fFJFwonw8r_HDoahmv0clhnahoB4BrD7E2qhkFtthjBSqFOM0VlKuajuJ2mFf-GMQ-emc45Dfpbz2cyuMatRjdaw9DoyFSpPlbWA");'></div>
+<button class="absolute bottom-0 right-0 bg-primary hover:bg-blue-600 text-white p-1.5 rounded-full shadow-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<h1 class="text-[#0d141b] dark:text-white text-lg font-bold">Alex Johnson</h1>
+<p class="text-[#4c739a] text-sm">alex.johnson@example.com</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium transition-colors" href="#">
+<span class="material-symbols-outlined icon-fill">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#4c739a] hover:bg-[#f6f7f8] dark:hover:bg-gray-700 hover:text-[#0d141b] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#4c739a] hover:bg-[#f6f7f8] dark:hover:bg-gray-700 hover:text-[#0d141b] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>My Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#4c739a] hover:bg-[#f6f7f8] dark:hover:bg-gray-700 hover:text-[#0d141b] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span>Addresses</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#4c739a] hover:bg-[#f6f7f8] dark:hover:bg-gray-700 hover:text-[#0d141b] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">credit_card</span>
+<span>Payment Methods</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#4c739a] hover:bg-[#f6f7f8] dark:hover:bg-gray-700 hover:text-[#0d141b] dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span>Notifications</span>
+</a>
+<div class="h-px bg-[#e7edf3] dark:bg-gray-700 my-2"></div>
+<button class="flex items-center gap-3 px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors w-full text-left">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</button>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:col-span-9 flex flex-col gap-8">
+<!-- Welcome & Stats -->
+<section>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div>
+<h2 class="text-2xl md:text-3xl font-bold text-[#0d141b] dark:text-white mb-2">Hello, Alex!</h2>
+<p class="text-[#4c739a]">Here is what's happening with your account today.</p>
+</div>
+<button class="bg-primary hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-colors shadow-lg shadow-blue-500/20">
+                            Go to Shop
+                        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#e7edf3] dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined icon-fill">local_shipping</span>
+</div>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full">+2 New</span>
+</div>
+<p class="text-[#4c739a] text-sm font-medium mb-1">Active Orders</p>
+<p class="text-[#0d141b] dark:text-white text-3xl font-bold group-hover:text-primary transition-colors">3</p>
+</div>
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#e7edf3] dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-orange-50 dark:bg-orange-900/30 p-3 rounded-lg text-orange-500">
+<span class="material-symbols-outlined icon-fill">shopping_cart</span>
+</div>
+</div>
+<p class="text-[#4c739a] text-sm font-medium mb-1">In Cart</p>
+<p class="text-[#0d141b] dark:text-white text-3xl font-bold group-hover:text-orange-500 transition-colors">2</p>
+</div>
+<div class="bg-white dark:bg-[#1a2632] p-6 rounded-xl border border-[#e7edf3] dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow cursor-default group">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-pink-50 dark:bg-pink-900/30 p-3 rounded-lg text-pink-500">
+<span class="material-symbols-outlined icon-fill">favorite</span>
+</div>
+</div>
+<p class="text-[#4c739a] text-sm font-medium mb-1">Wishlist</p>
+<p class="text-[#0d141b] dark:text-white text-3xl font-bold group-hover:text-pink-500 transition-colors">12</p>
+</div>
+</div>
+</section>
+<!-- Recent Orders -->
+<section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e7edf3] dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-[#e7edf3] dark:border-gray-800 flex flex-wrap items-center justify-between gap-4">
+<h3 class="text-lg font-bold text-[#0d141b] dark:text-white">Recent Orders</h3>
+<a class="text-primary text-sm font-bold hover:underline flex items-center gap-1" href="#">
+                            View All Orders <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f8fafc] dark:bg-gray-800/50 text-[#4c739a] text-xs uppercase tracking-wider font-semibold">
+<th class="p-5">Order ID</th>
+<th class="p-5">Date</th>
+<th class="p-5">Status</th>
+<th class="p-5">Total</th>
+<th class="p-5 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7edf3] dark:divide-gray-800">
+<tr class="hover:bg-[#f8fafc] dark:hover:bg-gray-800/30 transition-colors">
+<td class="p-5 font-medium text-[#0d141b] dark:text-white">#ORD-7352</td>
+<td class="p-5 text-[#4c739a]">Oct 24, 2023</td>
+<td class="p-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                            Delivered
+                                        </span>
+</td>
+<td class="p-5 font-bold text-[#0d141b] dark:text-white">$120.00</td>
+<td class="p-5 text-right">
+<button class="text-[#4c739a] hover:text-primary transition-colors p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] dark:hover:bg-gray-800/30 transition-colors">
+<td class="p-5 font-medium text-[#0d141b] dark:text-white">#ORD-7351</td>
+<td class="p-5 text-[#4c739a]">Oct 20, 2023</td>
+<td class="p-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
+<span class="size-1.5 rounded-full bg-yellow-500"></span>
+                                            Processing
+                                        </span>
+</td>
+<td class="p-5 font-bold text-[#0d141b] dark:text-white">$54.50</td>
+<td class="p-5 text-right">
+<button class="text-[#4c739a] hover:text-primary transition-colors p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#f8fafc] dark:hover:bg-gray-800/30 transition-colors">
+<td class="p-5 font-medium text-[#0d141b] dark:text-white">#ORD-7349</td>
+<td class="p-5 text-[#4c739a]">Oct 12, 2023</td>
+<td class="p-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                            Delivered
+                                        </span>
+</td>
+<td class="p-5 font-bold text-[#0d141b] dark:text-white">$230.00</td>
+<td class="p-5 text-right">
+<button class="text-[#4c739a] hover:text-primary transition-colors p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Default Address -->
+<section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e7edf3] dark:border-gray-800 shadow-sm p-6 flex flex-col h-full">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-[#0d141b] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">home_pin</span>
+                                Default Address
+                            </h3>
+<button class="text-primary text-sm font-bold hover:underline">Edit</button>
+</div>
+<div class="flex-1">
+<p class="font-bold text-[#0d141b] dark:text-white mb-1">Alex Johnson</p>
+<p class="text-[#4c739a] text-sm leading-relaxed">
+                                1234 Design Street, Suite 56<br/>
+                                Creative City, CA 90210<br/>
+                                United States
+                            </p>
+<p class="text-[#4c739a] text-sm mt-2">+1 (555) 123-4567</p>
+</div>
+<div class="mt-6 pt-4 border-t border-[#e7edf3] dark:border-gray-800">
+<button class="w-full py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-bold text-[#0d141b] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                Manage Addresses
+                            </button>
+</div>
+</section>
+<!-- Payment Method -->
+<section class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e7edf3] dark:border-gray-800 shadow-sm p-6 flex flex-col h-full">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-[#0d141b] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+                                Payment Method
+                            </h3>
+<button class="text-primary text-sm font-bold hover:underline">Add New</button>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="bg-gradient-to-r from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 rounded-xl p-5 text-white shadow-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[100px]">contactless</span>
+</div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="font-mono text-xs opacity-70">Debit Card</div>
+<div class="font-bold tracking-widest italic text-lg">VISA</div>
+</div>
+<div class="font-mono text-lg tracking-widest mb-4 relative z-10">
+                                    **** **** **** 4242
+                                </div>
+<div class="flex justify-between items-end relative z-10">
+<div class="text-xs opacity-70">
+<p>Card Holder</p>
+<p class="font-bold text-sm mt-0.5">ALEX JOHNSON</p>
+</div>
+<div class="text-xs opacity-70">
+<p>Expires</p>
+<p class="font-bold text-sm mt-0.5">12/25</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-[#e7edf3] dark:border-gray-800">
+<button class="w-full py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-bold text-[#0d141b] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                Manage Payments
+                            </button>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</body></html>

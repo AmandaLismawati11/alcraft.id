@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Variant Type Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13a4ec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#0B1114",
+              "surface-light": "#ffffff",
+              "surface-dark": "#162024",
+              "text-primary-light": "#111618",
+              "text-primary-dark": "#E3E8EA",
+              "text-secondary-light": "#617c89",
+              "text-secondary-dark": "#8899A3",
+              "border-dark": "#233036"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark overflow-x-hidden transition-colors duration-200">
+<div class="flex h-screen w-full flex-col">
+<header class="flex h-16 shrink-0 items-center justify-between border-b border-[#f0f3f4] dark:border-border-dark bg-surface-light dark:bg-surface-dark px-6 lg:px-10 transition-colors duration-200">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">category</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Admin Panel</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center rounded-lg bg-background-light dark:bg-[#1C282E] px-3 py-2 w-64">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[20px]">search</span>
+<input class="ml-2 w-full bg-transparent text-sm border-none focus:ring-0 placeholder-text-secondary-light dark:placeholder-text-secondary-dark text-text-primary-light dark:text-text-primary-dark" placeholder="Search variant types..."/>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-background-light dark:hover:bg-[#1C282E] text-text-secondary-light dark:text-text-secondary-dark transition-colors">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+</button>
+<div class="size-9 rounded-full bg-center bg-cover border border-gray-200 dark:border-gray-700" data-alt="User profile avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_uP1uMWmvLlieoaolQ5pflvbG4IraCIos5CpjbdMpDFbghR8vpd4f2FfisOcdluDEEavQlCb5eqQMZgML4HsYrfd8TnliiSgPvCB2OrXzV1wv9U0xMn9w6WtiReaGaNukcWVjXuWbitYdfhXkntydrjj9wRvDdNEX4uUfL2o-TsyJKB_t1ZmkoNLdCfM9svD6xGg3wpXuKvr0JznVfmk74GHYqRyKh5gO-MUVAMvF5Cj1GITdlYYYweiRc5rZsmJkHT_b3kB8CNw");'></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="hidden w-64 shrink-0 flex-col border-r border-[#f0f3f4] dark:border-border-dark bg-surface-light dark:bg-surface-dark p-4 lg:flex overflow-y-auto transition-colors duration-200">
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-[#1C282E] transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-[#1C282E] transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-[#1C282E] transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<div class="my-2 h-px bg-gray-100 dark:bg-border-dark"></div>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 dark:bg-primary/20 px-3 py-2.5 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">tune</span>
+<span class="text-sm font-bold">Variant Types</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-[#1C282E] transition-colors" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="text-sm font-medium">Attributes</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-[#1C282E] transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-[#1C282E] transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</aside>
+<main class="flex flex-1 flex-col overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+<div class="mb-6 flex flex-wrap items-center gap-2 text-sm text-text-secondary-light dark:text-text-secondary-dark">
+<a class="hover:text-primary transition-colors" href="#">Inventory</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-medium text-text-primary-light dark:text-text-primary-dark">Variant Types</span>
+</div>
+<div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-text-primary-light dark:text-text-primary-dark">Variant Type Management</h1>
+<p class="mt-2 text-text-secondary-light dark:text-text-secondary-dark">Define global attributes like Size, Color, and Material for your products.</p>
+</div>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/30 hover:bg-sky-500 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add New Variant Type
+                    </button>
+</div>
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+<div class="flex flex-col gap-4 xl:col-span-1">
+<div class="rounded-xl border border-gray-100 dark:border-border-dark bg-surface-light dark:bg-surface-dark p-4 shadow-sm">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="text-lg font-bold text-text-primary-light dark:text-text-primary-dark">Defined Types</h3>
+<span class="rounded-full bg-gray-100 dark:bg-[#1C282E] px-2 py-0.5 text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark">4 Types</span>
+</div>
+<div class="flex flex-col gap-2">
+<button class="group flex items-center justify-between rounded-lg border border-primary/20 dark:border-primary/40 bg-primary/5 dark:bg-primary/10 p-3 text-left transition-all hover:bg-primary/10 dark:hover:bg-primary/20 ring-1 ring-primary/50 dark:ring-primary/40">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-lg bg-white dark:bg-[#1C282E] text-primary shadow-sm">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<p class="font-bold text-text-primary-light dark:text-text-primary-dark group-hover:text-primary">Color</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Swatch • 12 options</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">chevron_right</span>
+</button>
+<button class="group flex items-center justify-between rounded-lg border border-transparent bg-white dark:bg-[#1C282E] p-3 text-left transition-all hover:bg-gray-50 dark:hover:bg-[#233036] hover:border-gray-200 dark:hover:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-[#2A3840] text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">straighten</span>
+</div>
+<div>
+<p class="font-bold text-text-primary-light dark:text-text-primary-dark">Size</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Text Label • 5 options</p>
+</div>
+</div>
+</button>
+<button class="group flex items-center justify-between rounded-lg border border-transparent bg-white dark:bg-[#1C282E] p-3 text-left transition-all hover:bg-gray-50 dark:hover:bg-[#233036] hover:border-gray-200 dark:hover:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-[#2A3840] text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<div>
+<p class="font-bold text-text-primary-light dark:text-text-primary-dark">Material</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Text Label • 8 options</p>
+</div>
+</div>
+</button>
+<button class="group flex items-center justify-between rounded-lg border border-transparent bg-white dark:bg-[#1C282E] p-3 text-left transition-all hover:bg-gray-50 dark:hover:bg-[#233036] hover:border-gray-200 dark:hover:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-[#2A3840] text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<div>
+<p class="font-bold text-text-primary-light dark:text-text-primary-dark">Stem Type</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Dropdown • 3 options</p>
+</div>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6 xl:col-span-2">
+<div class="flex flex-col rounded-xl border border-gray-100 dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm">
+<div class="flex items-center justify-between border-b border-gray-100 dark:border-border-dark px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="rounded-lg bg-primary/10 dark:bg-primary/20 p-2 text-primary">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<h3 class="text-lg font-bold leading-tight text-text-primary-light dark:text-text-primary-dark">Edit "Color" Type</h3>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Last updated today at 10:23 AM</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-100 dark:border-red-900/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                                        Delete
+                                    </button>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-1.5 text-sm font-bold text-white shadow hover:bg-sky-500">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                                        Save Changes
+                                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-8 p-6">
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-text-primary-light dark:text-text-primary-dark">Display Name</label>
+<input class="w-full rounded-lg border-gray-200 bg-background-light dark:bg-[#1C282E] dark:border-gray-700 dark:text-text-primary-dark px-4 py-2.5 text-sm focus:border-primary focus:ring-primary placeholder-text-secondary-light dark:placeholder-text-secondary-dark" type="text" value="Color"/>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Visible to customers on product pages.</p>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-text-primary-light dark:text-text-primary-dark">Display Style</label>
+<select class="w-full rounded-lg border-gray-200 bg-background-light dark:bg-[#1C282E] dark:border-gray-700 dark:text-text-primary-dark px-4 py-2.5 text-sm focus:border-primary focus:ring-primary">
+<option selected="" value="swatch">Color Swatch</option>
+<option value="text">Text Label (Pill)</option>
+<option value="dropdown">Dropdown List</option>
+</select>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">How options are rendered on the storefront.</p>
+</div>
+</div>
+<div class="h-px w-full bg-gray-100 dark:bg-border-dark"></div>
+<div class="flex flex-col gap-4">
+<div class="flex items-end justify-between">
+<div>
+<h4 class="font-bold text-text-primary-light dark:text-text-primary-dark">Manage Options</h4>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Add or remove color values available for this variant type.</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-lg border border-dashed border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#1C282E]/50 p-4 sm:flex-row sm:items-center">
+<div class="flex items-center gap-2">
+<input class="size-10 cursor-pointer rounded border-0 bg-transparent p-0" type="color" value="#8B5CF6"/>
+<span class="text-xs font-mono text-text-secondary-light dark:text-text-secondary-dark">#8B5CF6</span>
+</div>
+<div class="flex-1">
+<input class="w-full rounded-lg border-gray-200 bg-white dark:bg-[#233036] dark:border-gray-600 dark:text-text-primary-dark px-4 py-2 text-sm focus:border-primary focus:ring-primary placeholder-gray-400 dark:placeholder-gray-500" placeholder="Option Name (e.g. Royal Purple)" type="text"/>
+</div>
+<button class="shrink-0 rounded-lg bg-text-primary-light dark:bg-white dark:text-surface-dark px-4 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity">
+                                            Add Option
+                                        </button>
+</div>
+<div class="mt-2 flex flex-col gap-2">
+<div class="grid grid-cols-12 gap-4 px-4 py-2 text-xs font-bold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">
+<div class="col-span-1"></div>
+<div class="col-span-2">Preview</div>
+<div class="col-span-5">Label</div>
+<div class="col-span-3">Value</div>
+<div class="col-span-1 text-right">Action</div>
+</div>
+<div class="group grid grid-cols-12 items-center gap-4 rounded-lg border border-gray-100 dark:border-border-dark bg-white dark:bg-[#1C282E] px-4 py-3 shadow-sm hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+<div class="col-span-1 cursor-move text-gray-300 dark:text-gray-600 hover:text-text-secondary-light">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="col-span-2 flex items-center">
+<div class="size-6 rounded-full border border-gray-200 dark:border-gray-600 shadow-sm" style="background-color: #EF4444;"></div>
+</div>
+<div class="col-span-5">
+<span class="font-medium text-text-primary-light dark:text-text-primary-dark">Red</span>
+</div>
+<div class="col-span-3">
+<span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">#EF4444</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-text-secondary-light hover:text-red-500 dark:text-gray-500 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<div class="group grid grid-cols-12 items-center gap-4 rounded-lg border border-gray-100 dark:border-border-dark bg-white dark:bg-[#1C282E] px-4 py-3 shadow-sm hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+<div class="col-span-1 cursor-move text-gray-300 dark:text-gray-600 hover:text-text-secondary-light">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="col-span-2 flex items-center">
+<div class="size-6 rounded-full border border-gray-200 dark:border-gray-600 shadow-sm" style="background-color: #3B82F6;"></div>
+</div>
+<div class="col-span-5">
+<span class="font-medium text-text-primary-light dark:text-text-primary-dark">Ocean Blue</span>
+</div>
+<div class="col-span-3">
+<span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">#3B82F6</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-text-secondary-light hover:text-red-500 dark:text-gray-500 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<div class="group grid grid-cols-12 items-center gap-4 rounded-lg border border-gray-100 dark:border-border-dark bg-white dark:bg-[#1C282E] px-4 py-3 shadow-sm hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+<div class="col-span-1 cursor-move text-gray-300 dark:text-gray-600 hover:text-text-secondary-light">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="col-span-2 flex items-center">
+<div class="size-6 rounded-full border border-gray-200 dark:border-gray-600 shadow-sm" style="background-color: #10B981;"></div>
+</div>
+<div class="col-span-5">
+<span class="font-medium text-text-primary-light dark:text-text-primary-dark">Forest Green</span>
+</div>
+<div class="col-span-3">
+<span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">#10B981</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-text-secondary-light hover:text-red-500 dark:text-gray-500 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<div class="group grid grid-cols-12 items-center gap-4 rounded-lg border border-gray-100 dark:border-border-dark bg-white dark:bg-[#1C282E] px-4 py-3 shadow-sm hover:border-gray-300 dark:hover:border-gray-600 transition-colors">
+<div class="col-span-1 cursor-move text-gray-300 dark:text-gray-600 hover:text-text-secondary-light">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="col-span-2 flex items-center">
+<div class="size-6 rounded-full border border-gray-200 dark:border-gray-600 shadow-sm" style="background-color: #F59E0B;"></div>
+</div>
+<div class="col-span-5">
+<span class="font-medium text-text-primary-light dark:text-text-primary-dark">Sunset Amber</span>
+</div>
+<div class="col-span-3">
+<span class="font-mono text-xs text-text-secondary-light dark:text-text-secondary-dark">#F59E0B</span>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-text-secondary-light hover:text-red-500 dark:text-gray-500 dark:hover:text-red-400">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

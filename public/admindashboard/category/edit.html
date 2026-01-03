@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Category Details - Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-dark": "#1c262b",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #1c262b;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #3b4b54;
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #51626c;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-x-hidden min-h-screen flex flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#283339] bg-surface-light dark:bg-[#111618] px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined !text-3xl">local_florist</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Admin Panel</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full ring-1 ring-slate-200 dark:ring-[#3b4b54]">
+<div class="text-slate-500 dark:text-[#9db0b9] flex border-none bg-slate-50 dark:bg-[#283339] items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg rounded-l-none text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-50 dark:bg-[#283339] h-full placeholder:text-slate-400 dark:placeholder:text-[#9db0b9] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User avatar with a gradient background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6-Z0lhkwczerFpuZMvCGEHTgm4VRJH_TFmwKsnTZCW8inbQ7MtFwzcMmXu4FVKr2QMoP-bDsSxY_gQEyYR0ZeodZTQQAdZNUitWVpHbetj3qu3tsMS-LCdhukcNHJMbiZrFK56YpsaWVXWfSg0pqNK_wDg2D5HQGClzBnB9l0QF_kOiJaOyaXngjycSg5VzHZo10Fd1q8RrHTlBq2cpRK-I8jqtaWzOH8YQfMR1zTpwSssD_S4t9InbgjG9eZxlgyRzq6Nug3u0s");'></div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="hidden lg:flex w-64 flex-col border-r border-slate-200 dark:border-[#283339] bg-surface-light dark:bg-[#111618] p-4 h-[calc(100vh-65px)] sticky top-[65px] overflow-y-auto">
+<div class="flex flex-col gap-6">
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-medium leading-normal">Store Admin</h1>
+<p class="text-slate-500 dark:text-[#9db0b9] text-sm font-normal leading-normal">Manage Store</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-[#283339] transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9db0b9]">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-[#283339] transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9db0b9]">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Products</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-white dark:bg-[#283339] ring-1 ring-primary/20 dark:ring-0" href="#">
+<span class="material-symbols-outlined text-primary dark:text-white">category</span>
+<p class="text-sm font-medium leading-normal">Categories</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-[#283339] transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9db0b9]">shopping_cart</span>
+<p class="text-sm font-medium leading-normal">Orders</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-[#283339] transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9db0b9]">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col p-4 md:p-10 max-w-7xl mx-auto w-full overflow-y-auto">
+<div class="flex flex-wrap gap-2 mb-6">
+<a class="text-slate-500 dark:text-[#9db0b9] text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="text-slate-400 dark:text-[#9db0b9] text-sm font-medium leading-normal">/</span>
+<a class="text-slate-500 dark:text-[#9db0b9] text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Categories</a>
+<span class="text-slate-400 dark:text-[#9db0b9] text-sm font-medium leading-normal">/</span>
+<span class="text-slate-900 dark:text-white text-sm font-medium leading-normal">Edit: Wedding Dowries</span>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">Edit Category</h1>
+<p class="text-slate-500 dark:text-[#9db0b9] text-base font-normal">Update the details for this product category</p>
+</div>
+<div class="flex gap-3">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent border border-slate-200 dark:border-[#3b4b54] text-slate-900 dark:text-white text-sm font-medium leading-normal hover:bg-slate-100 dark:hover:bg-[#283339] transition-all">
+<span class="truncate">Cancel</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal hover:bg-primary/90 transition-all shadow-lg shadow-primary/25">
+<span class="truncate">Save Changes</span>
+</button>
+</div>
+</div>
+<div class="w-full max-w-4xl bg-surface-light dark:bg-[#1c262b] rounded-xl border border-slate-200 dark:border-[#283339] overflow-hidden shadow-sm">
+<div class="relative h-32 w-full bg-slate-100 dark:bg-[#283339] overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent"></div>
+<div class="absolute bottom-4 left-6 flex items-end gap-4 z-10">
+<div class="size-20 bg-white dark:bg-[#111618] rounded-lg p-1 border border-slate-200 dark:border-[#3b4b54] shadow-md relative group/avatar">
+<div class="w-full h-full bg-slate-100 dark:bg-[#283339] rounded flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Wedding dowry box closeup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx3CW5ZOJcJ7HvDnF30EAb_vZ7UguuGZj34roh_JWghV44jxlUqMo1EgVB8m-phpdG9bS-jzAn9O9w0cxKiG_oSH3RR1RfmuBdd-gz7qCnaj_MLRoqliSstr1IvmJr7Eczb9ejcySNQtWqlYMrnFqWfY-4BIkwHsqlQ_CLczS4D6Hc0fgGnoQ8XeBK-v57FJTDx-H7amdADMDj_LqgPLeqPPPloL4niVwk3LCxfdFbOMq8jr42EJJ0UYvl4nvef9vMINRMaDVmIRw"/>
+</div>
+<div class="absolute inset-0 bg-black/40 rounded flex items-center justify-center opacity-0 group-hover/avatar:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white text-sm">edit</span>
+</div>
+</div>
+<div class="mb-1">
+<p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">Editing</p>
+<h3 class="text-slate-900 dark:text-white text-xl font-bold">Wedding Dowries</h3>
+</div>
+</div>
+</div>
+<div class="p-6 md:p-8 flex flex-col gap-8">
+<section class="flex flex-col gap-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold border-b border-slate-200 dark:border-[#283339] pb-2">Basic Information</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Category Name <span class="text-red-500">*</span></span>
+<input class="form-input w-full rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-[#3b4b54] bg-slate-50 dark:bg-[#111618] h-12 px-4 placeholder:text-slate-400 dark:placeholder:text-[#9db0b9] text-base" value="Wedding Dowries"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Parent Category</span>
+<div class="relative">
+<select class="form-select w-full rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-[#3b4b54] bg-slate-50 dark:bg-[#111618] h-12 px-4 pr-10 text-base appearance-none cursor-pointer">
+<option>None (Top Level)</option>
+<option selected="">Ceremonial Items</option>
+<option>Accessories</option>
+<option>Gifts</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500 dark:text-[#9db0b9]">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</label>
+</div>
+<label class="flex flex-col gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Description</span>
+<div class="w-full rounded-lg border border-slate-300 dark:border-[#3b4b54] bg-slate-50 dark:bg-[#111618] overflow-hidden focus-within:ring-2 focus-within:ring-primary/50 focus-within:border-primary">
+<div class="flex items-center gap-1 border-b border-slate-200 dark:border-[#3b4b54] px-2 py-2 bg-slate-100 dark:bg-[#182024]">
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-[#283339] text-slate-600 dark:text-[#9db0b9] transition-colors"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-[#283339] text-slate-600 dark:text-[#9db0b9] transition-colors"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-[#283339] text-slate-600 dark:text-[#9db0b9] transition-colors"><span class="material-symbols-outlined text-[20px]">format_underlined</span></button>
+<div class="w-px h-5 bg-slate-300 dark:bg-[#3b4b54] mx-1"></div>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-[#283339] text-slate-600 dark:text-[#9db0b9] transition-colors"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-[#283339] text-slate-600 dark:text-[#9db0b9] transition-colors"><span class="material-symbols-outlined text-[20px]">link</span></button>
+</div>
+<textarea class="w-full bg-transparent border-none p-4 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#9db0b9] text-base focus:ring-0 min-h-[160px]" placeholder="Enter category description...">A curated collection of traditional and modern wedding dowry sets. This category includes meticulously arranged boxes, trays, and display items suitable for dowry presentations.
+Features:
+- Premium velvet and glass materials
+- Customizable color themes
+- Available in sets of 3, 5, or 7</textarea>
+</div>
+<p class="text-xs text-slate-500 dark:text-[#9db0b9] text-right">0 / 500 characters</p>
+</label>
+</section>
+<section class="flex flex-col gap-6 pt-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold border-b border-slate-200 dark:border-[#283339] pb-2">Category Image</h3>
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex-shrink-0">
+<span class="text-slate-900 dark:text-white text-sm font-medium mb-2 block">Current Image</span>
+<div class="relative w-64 h-48 bg-slate-100 dark:bg-[#111618] border-2 border-dashed border-slate-300 dark:border-[#3b4b54] rounded-lg overflow-hidden flex items-center justify-center group">
+<img alt="Category Banner" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx3CW5ZOJcJ7HvDnF30EAb_vZ7UguuGZj34roh_JWghV44jxlUqMo1EgVB8m-phpdG9bS-jzAn9O9w0cxKiG_oSH3RR1RfmuBdd-gz7qCnaj_MLRoqliSstr1IvmJr7Eczb9ejcySNQtWqlYMrnFqWfY-4BIkwHsqlQ_CLczS4D6Hc0fgGnoQ8XeBK-v57FJTDx-H7amdADMDj_LqgPLeqPPPloL4niVwk3LCxfdFbOMq8jr42EJJ0UYvl4nvef9vMINRMaDVmIRw"/>
+<div class="absolute inset-0 bg-black/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<button class="bg-white text-slate-900 text-xs font-bold py-2 px-4 rounded-full shadow-lg mb-2 hover:bg-slate-100">
+                                        Replace Image
+                                    </button>
+<span class="text-white text-xs">JPG, PNG, WEBP (Max 2MB)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col flex-1 gap-4">
+<div class="flex flex-col gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Image Settings</span>
+<div class="p-4 bg-slate-50 dark:bg-[#111618] rounded-lg border border-slate-200 dark:border-[#3b4b54]">
+<div class="flex items-center gap-4 mb-4">
+<div class="flex flex-col gap-1 flex-1">
+<label class="text-xs text-slate-500 dark:text-[#9db0b9] font-medium uppercase tracking-wider">Rotation</label>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-[#283339] rounded text-slate-600 dark:text-[#9db0b9]" title="Rotate Left">
+<span class="material-symbols-outlined">rotate_left</span>
+</button>
+<input class="flex-1 h-2 bg-slate-200 dark:bg-[#3b4b54] rounded-lg appearance-none cursor-pointer accent-primary" max="360" min="0" type="range" value="0"/>
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-[#283339] rounded text-slate-600 dark:text-[#9db0b9]" title="Rotate Right">
+<span class="material-symbols-outlined">rotate_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-2 px-3 flex items-center justify-center gap-2 border border-slate-300 dark:border-[#3b4b54] rounded hover:bg-slate-100 dark:hover:bg-[#283339] text-slate-700 dark:text-[#9db0b9] text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-base">crop</span>
+                                            Crop
+                                        </button>
+<button class="flex-1 py-2 px-3 flex items-center justify-center gap-2 border border-slate-300 dark:border-[#3b4b54] rounded hover:bg-slate-100 dark:hover:bg-[#283339] text-slate-700 dark:text-[#9db0b9] text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-base">flip</span>
+                                            Flip H
+                                        </button>
+<button class="flex-1 py-2 px-3 flex items-center justify-center gap-2 border border-slate-300 dark:border-[#3b4b54] rounded hover:bg-slate-100 dark:hover:bg-[#283339] text-slate-700 dark:text-[#9db0b9] text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-base rotate-90">flip</span>
+                                            Flip V
+                                        </button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 rounded-lg">
+<span class="material-symbols-outlined text-blue-500 text-xl">info</span>
+<p class="text-xs text-blue-700 dark:text-blue-300">Recommended size: 1200x600px. Image will be used as a category banner and thumbnail.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-6 pt-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold border-b border-slate-200 dark:border-[#283339] pb-2">Visibility &amp; Settings</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-[#3b4b54] bg-slate-50 dark:bg-[#111618]">
+<div class="flex flex-col gap-1">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Active Status</span>
+<span class="text-slate-500 dark:text-[#9db0b9] text-xs">Visible to customers in store</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-300 rounded-full peer peer-focus:ring-4 peer-focus:ring-primary/30 dark:peer-focus:ring-primary/20 dark:bg-[#3b4b54] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-[#3b4b54] bg-slate-50 dark:bg-[#111618]">
+<div class="flex flex-col gap-1">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Featured Category</span>
+<span class="text-slate-500 dark:text-[#9db0b9] text-xs">Show on homepage</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-300 rounded-full peer peer-focus:ring-4 peer-focus:ring-primary/30 dark:peer-focus:ring-primary/20 dark:bg-[#3b4b54] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-center justify-between cursor-pointer mb-4 group">
+<h4 class="text-slate-900 dark:text-white text-base font-bold">SEO Optimization</h4>
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9db0b9] group-hover:text-primary transition-colors">expand_more</span>
+</div>
+<div class="grid grid-cols-1 gap-4 p-4 rounded-lg bg-slate-50 dark:bg-[#111618] border border-slate-200 dark:border-[#3b4b54]">
+<label class="flex flex-col gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Meta Title</span>
+<input class="form-input w-full rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-[#3b4b54] bg-surface-light dark:bg-[#1c262b] h-10 px-3 text-sm" value="Buy Wedding Dowries Online | Premium Collections"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-900 dark:text-white text-sm font-medium">Meta Description</span>
+<input class="form-input w-full rounded-lg text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-[#3b4b54] bg-surface-light dark:bg-[#1c262b] h-10 px-3 text-sm" value="Shop the best wedding dowry sets. Handcrafted boxes, velvet trays and more."/>
+</label>
+</div>
+</div>
+</section>
+</div>
+<div class="flex items-center justify-end gap-3 p-6 bg-slate-50 dark:bg-[#182024] border-t border-slate-200 dark:border-[#283339]">
+<button class="px-6 py-2.5 rounded-lg border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10 text-sm font-medium transition-colors mr-auto">
+                    Delete Category
+                </button>
+<button class="px-6 py-2.5 rounded-lg border border-slate-200 dark:border-[#3b4b54] text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-[#283339] text-sm font-medium transition-colors">
+                    Cancel
+                </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary text-white hover:bg-primary/90 text-sm font-bold shadow-lg shadow-primary/25 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">save</span>
+                    Save Changes
+                </button>
+</div>
+</div>
+<div class="h-10"></div> 
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist Saya - E-Commerce</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-[#1A2633] border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+<div class="flex items-center gap-8">
+<!-- Logo Area -->
+<div class="flex items-center gap-2 cursor-pointer">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">LuxeStore</h2>
+</div>
+<!-- Nav Links -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Koleksi</a>
+</nav>
+</div>
+<!-- Search & Actions -->
+<div class="flex flex-1 justify-end gap-4 items-center">
+<label class="hidden lg:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-center rounded-xl bg-slate-100 dark:bg-slate-700 h-full px-3">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400 px-2 text-slate-900 dark:text-white" placeholder="Cari barang..."/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center size-10 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors text-slate-900 dark:text-white relative">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border border-white dark:border-slate-700"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white dark:border-slate-800 shadow-sm cursor-pointer" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaRxl_fTyBxju5O6SFAZ-IoZrqe7wCEshQGihyl_qWSmqHZHZhnn3KTjduAbND_GgO41cjtvUneI7Ht7LmZ-5tr7qeITS4OKB4nqVZWVfbrosepZmK5xSwajy4hmyPDhuY2nXUzhubfTEThWhu9CkgGLU8rJy8xGNm0bLBfinIK3uUMo7JxDSat1JADfhofaoFyF6kVfi71wjTk_hJXwMMWbl-kCPFePyyrmn0R6uSESOXRyEadVDbgSXFPBWBE6BJT-pGWxcxTQ");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Page Heading & Filters -->
+<div class="flex flex-col gap-6 mb-8">
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white">Wishlist Saya</h1>
+<p class="text-slate-500 dark:text-slate-400 font-medium">6 barang favorit disimpan</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex items-center justify-center h-10 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-2">delete</span>
+                            Hapus Semua
+                        </button>
+<button class="flex sm:hidden items-center justify-center size-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-red-600">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Chips Filter -->
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold whitespace-nowrap transition-transform active:scale-95">
+                        Semua
+                    </button>
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium whitespace-nowrap transition-colors">
+                        Tersedia
+                    </button>
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium whitespace-nowrap transition-colors">
+                        Diskon
+                    </button>
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium whitespace-nowrap transition-colors">
+                        Stok Menipis
+                    </button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group relative flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 dark:border-slate-700 transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="absolute top-3 right-3 z-10">
+<button class="flex items-center justify-center size-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm text-slate-500 dark:text-slate-300 hover:bg-red-50 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<img alt="Red Nike sneaker shoe on white background" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" data-alt="Red Nike sneaker shoe on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC9sPJ-4UDrIGjnD0OPgplq9-SImZ6yONjiEmGY2J5oZeZQ56rQ2LmXyhXanG4juFN2wR7omxPOIn98mraWsAdavq0LmGSBt_rhZ8pQu35B7DZ6txisVhSx415r5HHq16zqBd8mXXDymEuEa9ysQz5LAkzIyhnGr0M-cVpORduDrpHU4j3WAf7kEPgo_wu9oQ1iZ64dc2jpi8dtEjq-GbmZtM5k5JJvnjy_37ERhsmH-bQRYLtRQXn1v-3vfxKEaXhgfIYRKjcDQ"/>
+<div class="absolute bottom-3 left-3">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Tersedia</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="flex justify-between items-start gap-2 mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-2">Nike Air Max 90</h3>
+<div class="flex items-center gap-1 text-amber-400 text-xs">
+<span class="material-symbols-outlined text-[16px] fill-current">star</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium">4.8</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-4">Sepatu Lari Pria - Merah/Putih</p>
+<div class="mt-auto flex flex-col gap-3">
+<p class="text-lg font-bold text-primary">Rp 1.899.000</p>
+<button class="w-full rounded-lg bg-primary hover:bg-blue-600 text-white py-2.5 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                Keranjang
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 dark:border-slate-700 transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="absolute top-3 right-3 z-10">
+<button class="flex items-center justify-center size-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm text-slate-500 dark:text-slate-300 hover:bg-red-50 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<img alt="Black Sony headphones on dark stand" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" data-alt="Black Sony headphones on dark stand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6LEe_nBm0m55U8de8D3Qlwz7QHlg2OUacsVtXmQryidaeilUHIwdZCBXyCqKA4W7sjaWqOIFPTa25VIZfBjk8QTsPMlonHu2WML5TWeOe52q3H9WaQdXv1WRCSweu5rzwc439PbqBW03UVYDok6FIPbzD43l4l0bJ7f-3sR-aIJsa1wu2qybj1gax3VaWZxZ1ODEl93RfGaiNa3eqUCYlcdPQG5PzFWlTuFT0wgY2DnD9_aGAz3cSkjL47Pi98bDDoCrZa25giw"/>
+<div class="absolute bottom-3 left-3">
+<span class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 text-xs font-medium text-yellow-800 dark:text-yellow-400 ring-1 ring-inset ring-yellow-600/20">Stok Menipis</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="flex justify-between items-start gap-2 mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-2">Sony WH-1000XM5</h3>
+<div class="flex items-center gap-1 text-amber-400 text-xs">
+<span class="material-symbols-outlined text-[16px] fill-current">star</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium">4.9</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-4">Noise Cancelling Wireless Headphones</p>
+<div class="mt-auto flex flex-col gap-3">
+<p class="text-lg font-bold text-primary">Rp 4.999.000</p>
+<button class="w-full rounded-lg bg-primary hover:bg-blue-600 text-white py-2.5 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                Keranjang
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 dark:border-slate-700 transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="absolute top-3 right-3 z-10">
+<button class="flex items-center justify-center size-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm text-slate-500 dark:text-slate-300 hover:bg-red-50 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<img alt="Aesop hand soap bottle on marble counter" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" data-alt="Aesop hand soap bottle on marble counter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdGfSyIwYV4amK0n8vk85uoAg4qrYdwYgu6wQPEuCcaPV9tYM5kPzcTpa84Vcg6ahgPMIPLAsoBx3vLcALUTWzm66BHAr_FqSdyztLKPI4xVgriDL5u6-clCLqdRrvQsOEIDe_4mBlVdmwELruKQT9bAObsllxZwAhjMBQKHNlbBSDUeIiuzbZWRhtdqRWGkzsls0WPzUBRv3T8cT3Xy1PmsKcbK-01wRf04FkQWiFj8HK53q_SN9XpU5iPZbP2Oq9glkNP3stvw"/>
+<div class="absolute bottom-3 left-3">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Tersedia</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="flex justify-between items-start gap-2 mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-2">Aesop Resurrection Hand Wash</h3>
+<div class="flex items-center gap-1 text-amber-400 text-xs">
+<span class="material-symbols-outlined text-[16px] fill-current">star</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium">5.0</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-4">500ml - Gentle Cleansing</p>
+<div class="mt-auto flex flex-col gap-3">
+<p class="text-lg font-bold text-primary">Rp 630.000</p>
+<button class="w-full rounded-lg bg-primary hover:bg-blue-600 text-white py-2.5 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                Keranjang
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 4 (Out of Stock) -->
+<div class="group relative flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 dark:border-slate-700 transition-all duration-300 opacity-80 hover:opacity-100">
+<div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="absolute top-3 right-3 z-10">
+<button class="flex items-center justify-center size-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm text-slate-500 dark:text-slate-300 hover:bg-red-50 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<img alt="Logitech computer mouse on desk" class="h-full w-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Logitech computer mouse on desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALJtZUWaTWu229tpIfsSLq0LdOfN-LUk18laisYOlj2IFxKn2A7G3wCzWixCpRgcwUB9PJQHFbuR-UZCaUlFacsy49IiKFxTu58Mczgx8JdKRewkJpdhxaQmpVVTaBKAGrYKbocfCNWzrsK_FMkxj5kGGJUvEvEnZxr8b9E91Jo4m4fS_CJyu3YET_5mRADc2fzlX9c__E03r6oFG8cLUIcFIH-ExGqSlgt108M3fUvg-K-h8g_oD3NMnQzlJTm1E_tyNCut0mOg"/>
+<div class="absolute inset-0 bg-white/30 dark:bg-black/40 flex items-center justify-center group-hover:opacity-0 transition-opacity">
+<span class="bg-black/70 text-white px-3 py-1 rounded-full text-xs font-bold backdrop-blur-sm">Habis</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="flex justify-between items-start gap-2 mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-2">Logitech MX Master 3S</h3>
+<div class="flex items-center gap-1 text-amber-400 text-xs">
+<span class="material-symbols-outlined text-[16px] fill-current">star</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium">4.7</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-4">Performance Wireless Mouse</p>
+<div class="mt-auto flex flex-col gap-3">
+<p class="text-lg font-bold text-slate-400 dark:text-slate-500">Rp 1.649.000</p>
+<button class="w-full rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-500 py-2.5 text-sm font-bold cursor-not-allowed flex items-center justify-center gap-2" disabled="">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+                                Ingatkan Saya
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 dark:border-slate-700 transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="absolute top-3 right-3 z-10">
+<button class="flex items-center justify-center size-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm text-slate-500 dark:text-slate-300 hover:bg-red-50 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<img alt="Black office chair minimalist style" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" data-alt="Black office chair minimalist style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPG9Sxw6oGtnYShckFrkVWDHPjOrckKD5ktxNwwh8xfLH4D4x_21iMXW5sN3Ms2HOfkf_OvgiFd9fH8g6Mnqc1xRVB7hWjTI6LRU4ec1Hg-t14tBPkrelOPviRloh2lTZEqzYBKkf_7GQiKl9Gvp-nDFe_EgwcvopHvwQBdlkVqBu4MVHt6CJLLK_YIA8ZxarJbxxzefEPJZOstnO_IciDwdFEfPOBPsJhwgb-3Mg7PxGlFKfpqlprZShW12BLT76s20xcvMMzTQ"/>
+<div class="absolute bottom-3 left-3">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Tersedia</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="flex justify-between items-start gap-2 mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-2">Herman Miller Aeron</h3>
+<div class="flex items-center gap-1 text-amber-400 text-xs">
+<span class="material-symbols-outlined text-[16px] fill-current">star</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium">5.0</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-4">Ergonomic Office Chair - Size B</p>
+<div class="mt-auto flex flex-col gap-3">
+<p class="text-lg font-bold text-primary">Rp 25.000.000</p>
+<button class="w-full rounded-lg bg-primary hover:bg-blue-600 text-white py-2.5 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                Keranjang
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group relative flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-100 dark:border-slate-700 transition-all duration-300">
+<div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
+<div class="absolute top-3 right-3 z-10">
+<button class="flex items-center justify-center size-8 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm text-slate-500 dark:text-slate-300 hover:bg-red-50 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<img alt="White ceramic mug on wooden table" class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" data-alt="White ceramic mug on wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACbRrFGAI6seEvm5iJycwy3duIsfKSwpM05w-tuLbjtj2iz4iirF_Zyc6ThxZhTC2gcl9EAnrbUA2c0wU7ZiqdpCtxCWSrq3Dh4_eINII6bQmSdK3aXU4Kh4aFR9ox9Ix4T45s3TG2KPqcUDxUFxE0CL8sAFHykOufBuJ0IeAdwPf4B8cVS84KS7Pdt68cs4dvtoTPGdTf6HZ-n5zrIjVQOwcvNCDGuaBRViUwRN37gcph5oteXWzRG9eFC-azG9LhsUanr43zWA"/>
+<div class="absolute bottom-3 left-3">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Tersedia</span>
+</div>
+<div class="absolute bottom-3 right-3">
+<span class="inline-flex items-center rounded-md bg-red-50 dark:bg-red-900/30 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-400 ring-1 ring-inset ring-red-600/20">-20%</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="flex justify-between items-start gap-2 mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white line-clamp-2">Hasami Porcelain Mug</h3>
+<div class="flex items-center gap-1 text-amber-400 text-xs">
+<span class="material-symbols-outlined text-[16px] fill-current">star</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium">4.5</span>
+</div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-1 mb-4">Natural/Sand - 13oz</p>
+<div class="mt-auto flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<p class="text-lg font-bold text-primary">Rp 320.000</p>
+<p class="text-sm text-slate-400 line-through">Rp 400.000</p>
+</div>
+<button class="w-full rounded-lg bg-primary hover:bg-blue-600 text-white py-2.5 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                Keranjang
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Action for Mobile / Static for Desktop -->
+<div class="sticky bottom-6 z-40 mt-10 flex justify-center w-full pointer-events-none">
+<div class="pointer-events-auto shadow-2xl shadow-primary/20 rounded-2xl p-1.5 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 flex gap-2">
+<button class="flex min-w-[120px] md:min-w-[180px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-primary hover:bg-blue-600 transition-colors text-white text-base font-bold tracking-wide">
+<span class="truncate mr-2">Beli Semua</span>
+<span class="text-sm bg-white/20 px-2 py-0.5 rounded-full">5</span>
+</button>
+<div class="h-12 w-[1px] bg-slate-200 dark:bg-slate-600 mx-1"></div>
+<button class="flex items-center justify-center rounded-xl size-12 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

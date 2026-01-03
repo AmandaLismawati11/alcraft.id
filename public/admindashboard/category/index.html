@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Category Management - Admin Panel</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e282d",
+                        "border-light": "#dbe2e6",
+                        "border-dark": "#364147",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111618] dark:text-gray-100 overflow-hidden h-screen flex">
+<aside class="w-72 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark flex flex-col h-full shrink-0 transition-colors">
+<div class="p-6 border-b border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shadow-sm ring-2 ring-white dark:ring-gray-700" data-alt="User avatar showing a professional portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2Y5zaCwdb6DTgVqPtmLoE0u3p1beWQ98ToORrFQx_vUPrcydBITGidTuSzYseVbXB-R75T0AeSQN71B2_8H5cu7hS1CXPEQB2Rh7Dylg9fZy74hJyIVMMfGLUhxDy2tk0DIkEkr6zyJC6ut59OBRLAN_huIoN6kwA0DyyzLiGFY4e42SpQ85AIqTJsxIu5pQMkFSRTNDOJ0s7k-v8Z7nW9tdMQ2OB2dljJVy1TGMpgGvzoIFvz_FzcNuREmi6DSjEx73xz6XyKIM");'>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#111618] dark:text-white text-base font-bold leading-tight">Admin Panel</h1>
+<p class="text-[#617c89] dark:text-gray-400 text-xs font-medium uppercase tracking-wider mt-0.5">Store Manager</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-6 px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617c89] dark:text-gray-400 hover:bg-[#f0f3f4] dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617c89] dark:text-gray-400 group-hover:text-primary transition-colors">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617c89] dark:text-gray-400 hover:bg-[#f0f3f4] dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617c89] dark:text-gray-400 group-hover:text-primary transition-colors">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Products</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined fill text-primary">category</span>
+<p class="text-sm font-bold leading-normal">Category Management</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617c89] dark:text-gray-400 hover:bg-[#f0f3f4] dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617c89] dark:text-gray-400 group-hover:text-primary transition-colors">shopping_cart</span>
+<p class="text-sm font-medium leading-normal">Orders</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617c89] dark:text-gray-400 hover:bg-[#f0f3f4] dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617c89] dark:text-gray-400 group-hover:text-primary transition-colors">group</span>
+<p class="text-sm font-medium leading-normal">Customers</p>
+</a>
+</nav>
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617c89] dark:text-gray-400 hover:bg-[#f0f3f4] dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617c89] dark:text-gray-400 group-hover:text-primary transition-colors">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617c89] dark:text-gray-400 hover:bg-[#f0f3f4] dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#617c89] dark:text-gray-400 group-hover:text-red-500 transition-colors">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="h-16 shrink-0 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-6 flex items-center justify-between z-10">
+<button class="lg:hidden p-2 -ml-2 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center w-96 relative">
+<span class="material-symbols-outlined absolute left-3 text-gray-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-background-dark border-none rounded-lg text-sm text-[#111618] dark:text-white focus:ring-2 focus:ring-primary/50 placeholder-gray-400" placeholder="Search anything..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark"></span>
+</button>
+<button class="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 md:p-10">
+<div class="max-w-6xl mx-auto flex flex-col gap-6">
+<nav class="flex items-center text-sm font-medium text-[#617c89] dark:text-gray-400">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined mx-2 text-base">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Inventory</a>
+<span class="material-symbols-outlined mx-2 text-base">chevron_right</span>
+<span class="text-[#111618] dark:text-white font-semibold">Category Management</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex flex-col gap-2 max-w-2xl">
+<h1 class="text-[#111618] dark:text-white text-3xl font-black tracking-tight">Category Management</h1>
+<p class="text-[#617c89] dark:text-gray-400 text-base">
+                            Organize your products into catalogs. Manage categories like Bouquets, Accessories, and Wedding Dowries to help customers browse efficiently.
+                        </p>
+</div>
+<button class="shrink-0 flex items-center justify-center gap-2 h-10 px-6 bg-primary hover:bg-sky-600 text-white text-sm font-bold rounded-lg transition-all shadow-sm hover:shadow-md">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Add New Category</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">folder</span>
+</div>
+<p class="text-[#617c89] dark:text-gray-400 font-medium text-sm">Total Categories</p>
+</div>
+<p class="text-[#111618] dark:text-white text-2xl font-bold">24</p>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 bg-green-50 dark:bg-green-900/20 rounded-lg text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<p class="text-[#617c89] dark:text-gray-400 font-medium text-sm">Active Categories</p>
+</div>
+<p class="text-[#111618] dark:text-white text-2xl font-bold">18</p>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg text-yellow-600 dark:text-yellow-400">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<p class="text-[#617c89] dark:text-gray-400 font-medium text-sm">Draft Categories</p>
+</div>
+<p class="text-[#111618] dark:text-white text-2xl font-bold">6</p>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm flex flex-col">
+<div class="p-4 border-b border-border-light dark:border-border-dark flex flex-wrap items-center justify-between gap-4">
+<div class="relative w-full md:max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 h-10 rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-sm focus:ring-2 focus:ring-primary focus:border-transparent dark:text-white dark:placeholder-gray-500" placeholder="Search categories..." type="text"/>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<button class="flex items-center gap-2 px-3 h-10 border border-border-light dark:border-border-dark rounded-lg bg-white dark:bg-surface-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-sm font-medium text-[#111618] dark:text-gray-200">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                                Filter
+                            </button>
+<button class="flex items-center gap-2 px-3 h-10 border border-border-light dark:border-border-dark rounded-lg bg-white dark:bg-surface-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-sm font-medium text-[#111618] dark:text-gray-200">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+                                Sort: Date Created
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-[#151f25] border-b border-border-light dark:border-border-dark text-xs font-semibold uppercase tracking-wider text-[#617c89] dark:text-gray-400">
+<th class="pl-6 py-4 w-12">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</th>
+<th class="px-4 py-4 w-12 text-center"></th> 
+<th class="px-4 py-4">Category Name</th>
+<th class="px-4 py-4">Slug</th>
+<th class="px-4 py-4">Products</th>
+<th class="px-4 py-4">Status</th>
+<th class="px-4 py-4 text-right pr-6">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="pl-6 py-4">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-center cursor-move text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+<span class="material-symbols-outlined">drag_indicator</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center border border-gray-200 dark:border-gray-700" data-alt="Small thumbnail of a colorful flower bouquet" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1b2Ghf2XNX4QRngtdWH8EOZCo1T1fDumXqKnrGM16PZ_DYrAKnHKbZWGN-YfIIhzlL9kZXIbao1vVAIAsR1vWm_VtJUioLkLnooHnnGf9AjYatpfHInOaoL6iirrpVsY3CojSjOwzz9bYa3G8_AoquvvODSJCFPkLcYBP6tlEMoam8mPqxpN5Szj5XkbzpkU4KD5LI75f_heo8kW-BkS14C1etAhFqxF30xkzRrhrDNxhwkaiwI7lSi3NlnLQSUn2S34do5nwxvY');"></div>
+<div>
+<p class="font-semibold text-[#111618] dark:text-white">Bouquets</p>
+<p class="text-xs text-[#617c89] dark:text-gray-500">Floral Arrangements</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-sm text-[#617c89] dark:text-gray-400 font-mono">/bouquets</td>
+<td class="px-4 py-4 text-sm text-[#111618] dark:text-gray-200">124 items</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                            Active
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right pr-6">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-primary hover:bg-primary/10 rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="pl-6 py-4">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-center cursor-move text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+<span class="material-symbols-outlined">drag_indicator</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center border border-gray-200 dark:border-gray-700" data-alt="Small thumbnail of traditional wedding dowry chest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdnEEQ5WNxmv3v1APpCCjEIeWuRkmA903TYT-FLpCIgRqoJOEiazftNnh7BRQtPRFjhoUgFK6M8eWBfXHwewvOhC0HnJZeosEFuo_fpedg4jrgMVNJ2zUc3xQIJAJhSjim7sX36-4Z5esydRZelkcXb6UuFDv5da8oOcUyT3_R5zkJkP5JCEjB0vg3j0R-l9ksTwaoV7-jW1kvXkoj86EiztQvg0Br4f03UxyYBUqNKNVG715XdWPanomGYe08KWqUTTk-Yx4cSNA');"></div>
+<div>
+<p class="font-semibold text-[#111618] dark:text-white">Wedding Dowries</p>
+<p class="text-xs text-[#617c89] dark:text-gray-500">Traditional Sets</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-sm text-[#617c89] dark:text-gray-400 font-mono">/dowries</td>
+<td class="px-4 py-4 text-sm text-[#111618] dark:text-gray-200">45 items</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                            Active
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right pr-6">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-primary hover:bg-primary/10 rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="pl-6 py-4">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-center cursor-move text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+<span class="material-symbols-outlined">drag_indicator</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center border border-gray-200 dark:border-gray-700" data-alt="Small thumbnail of jewelry and accessories" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNGOoE60_WAL_v4R5Cmd-w3RSKf3DDwG8SOEXMylTeaBvID1a74ZHbVAFyjQWNgVno7JXbQzpj47mL1n72CrdsyPuP_l1vajWpZWsGf22UxKzANMs8SJX0YQTPGfOs3gAid4utEZYdZNeoUZqxWh87TBoApqPDKUpalkjogvP4MFk3OjZvvD6t8k6vH5F0jFBOASOXm0E7wzgfClOvaUYQ-nf-vmGVtbAxb6QZRSUErsUX7cuSwtETDlnLT0fFtR7BYpHVERXulo0');"></div>
+<div>
+<p class="font-semibold text-[#111618] dark:text-white">Accessories</p>
+<p class="text-xs text-[#617c89] dark:text-gray-500">General Items</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-sm text-[#617c89] dark:text-gray-400 font-mono">/accessories</td>
+<td class="px-4 py-4 text-sm text-[#111618] dark:text-gray-200">210 items</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
+                                            Draft
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right pr-6">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-primary hover:bg-primary/10 rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="pl-6 py-4">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-4 text-center cursor-move text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+<span class="material-symbols-outlined">drag_indicator</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-cover bg-center border border-gray-200 dark:border-gray-700" data-alt="Small thumbnail of wrapped gift boxes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDupnJTF8XCQ_8Gml6l3ejkypTG1gjiW_HrgZ-LI_gNpVPPRz4iQih2GIqi-rscgLq5ExMpinA00GF5z4f8BKF7YJh5r-WBX-67Cye2ECcvdgbon3rGNE_Y0CTgLaPO-rq0SMKPutapECDjmmK5onNgJT2YJnb2mUOldYsI2Km6pGSHexsALrXcvT7FNU05pNTWZH3Hgn-f-7rO6U6lyF9Q4nDEjPYx3MFFirgGiYtf8ghVnyIR60bWY4PwtU8FDwycefym2E7oicg');"></div>
+<div>
+<p class="font-semibold text-[#111618] dark:text-white">Gift Sets</p>
+<p class="text-xs text-[#617c89] dark:text-gray-500">Seasonal Specials</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-sm text-[#617c89] dark:text-gray-400 font-mono">/gift-sets</td>
+<td class="px-4 py-4 text-sm text-[#111618] dark:text-gray-200">8 items</td>
+<td class="px-4 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                            Active
+                                        </span>
+</td>
+<td class="px-4 py-4 text-right pr-6">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-primary hover:bg-primary/10 rounded-md transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-border-light dark:border-border-dark flex items-center justify-between">
+<p class="text-sm text-[#617c89] dark:text-gray-400">Showing 1-4 of 24 categories</p>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-8 rounded-lg border border-border-light dark:border-border-dark text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-8 rounded-lg bg-primary text-white text-sm font-medium">1</button>
+<button class="flex items-center justify-center size-8 rounded-lg border border-border-light dark:border-border-dark text-[#111618] dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium">2</button>
+<button class="flex items-center justify-center size-8 rounded-lg border border-border-light dark:border-border-dark text-[#111618] dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm font-medium">3</button>
+<button class="flex items-center justify-center size-8 rounded-lg border border-border-light dark:border-border-dark text-[#111618] dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
